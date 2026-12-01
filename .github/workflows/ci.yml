@@ -105,7 +105,7 @@ jobs:
     env:
       DB_HOST: 127.0.0.1
       DB_PORT: 5432
-      POSTGRES_DB: farmacom_integration
+      POSTGRES_DB: medinet_integration
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: contrasena-ficticia-integracion
       JWT_SECRET: secreto-ficticio-exclusivo-para-integracion
@@ -126,7 +126,7 @@ jobs:
         run: |
           sudo systemctl start postgresql.service
           sudo -u postgres psql --set=ON_ERROR_STOP=1 --command="ALTER USER postgres WITH PASSWORD 'contrasena-ficticia-integracion';"
-          sudo -u postgres createdb farmacom_integration
+          sudo -u postgres createdb medinet_integration
           pg_isready --host=127.0.0.1 --port=5432 --username=postgres
 
       - name: Instalar dependencias

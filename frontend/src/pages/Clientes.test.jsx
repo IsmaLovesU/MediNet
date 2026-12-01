@@ -228,7 +228,7 @@ describe('Clientes', () => {
     mockApi.get.mockImplementation((url) => Promise.resolve({
       data: url.endsWith('/telefonos')
         ? [{ id_telefono: 1, id_cliente: 7, numero: '55551234' }]
-        : [{ id_email: 2, id_cliente: 7, correo: 'maria@farmacom.test' }],
+        : [{ id_email: 2, id_cliente: 7, correo: 'maria@medinet.test' }],
     }));
     mockApi.post.mockResolvedValue({ data: { id_telefono: 3, id_cliente: 7, numero: '50255559999' } });
     const user = userEvent.setup();
@@ -241,7 +241,7 @@ describe('Clientes', () => {
     expect(mockApi.get).toHaveBeenCalledWith('/clientes/7/correos');
     expect(within(modal).getByText('María López')).toBeInTheDocument();
     expect(await within(modal).findByText('5555-1234')).toBeInTheDocument();
-    expect(within(modal).getByText('maria@farmacom.test')).toBeInTheDocument();
+    expect(within(modal).getByText('maria@medinet.test')).toBeInTheDocument();
 
     await user.type(within(modal).getByRole('textbox', { name: 'Nuevo teléfono' }), '5025 5559999');
     await user.click(within(modal).getAllByRole('button', { name: 'Agregar' })[0]);

@@ -12,7 +12,7 @@ export const revocarVinculacion = async (id) => api.delete(`${raiz}/sesiones/${i
 // Las rutas móviles siempre autentican la credencial Bearer, no esas cookies.
 export async function solicitudMovil(id, token, accion, { method = 'GET', body, signal } = {}) {
   const base = new URL(import.meta.env.VITE_API_URL || '/api', window.location.origin);
-  if (base.protocol !== 'https:') throw new Error('El lector móvil necesita una conexión HTTPS a FarmaCom.');
+  if (base.protocol !== 'https:') throw new Error('El lector móvil necesita una conexión HTTPS a MediNet.');
   const tunelPrivado = import.meta.env.VITE_LECTOR_TUNEL_PRIVADO === 'true';
   if (tunelPrivado && base.origin !== window.location.origin) throw new Error('La prueba con túnel privado requiere abrir la aplicación y la API desde la misma dirección HTTPS.');
   const respuesta = await fetch(`${base.href.replace(/\/$/, '')}/lector-movil/movil/${encodeURIComponent(id)}${accion ? `/${accion}` : ''}`, {

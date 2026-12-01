@@ -39,7 +39,7 @@ describe('UsuarioService', () => {
     UsuarioDAO.obtenerParaActualizar.mockImplementation((id) => UsuarioDAO.obtenerPorId(id));
   });
   describe('crearUsuario', () => {
-    it.each(['123456', 'passwordpassword', 'FarmaCom123456789'])('impide guardar una clave débil al crear: %s', async (contrasena) => {
+    it.each(['123456', 'passwordpassword', 'MediNet123456789'])('impide guardar una clave débil al crear: %s', async (contrasena) => {
       UsuarioDAO.obtenerPorCorreo.mockResolvedValue(null);
       await expect(UsuarioService.crearUsuario({ contrasena, rol: 'dependiente' }, actorDueno)).rejects.toMatchObject({ status: 400 });
       expect(bcrypt.hash).not.toHaveBeenCalled();
@@ -220,7 +220,7 @@ describe('UsuarioService', () => {
   });
 
   describe('cambiarContrasena', () => {
-    it.each(['123456', 'passwordpassword', 'FarmaCom123456789'])('impide guardar una clave débil al restablecer: %s', async (clave) => {
+    it.each(['123456', 'passwordpassword', 'MediNet123456789'])('impide guardar una clave débil al restablecer: %s', async (clave) => {
       await expect(UsuarioService.cambiarContrasena(1, 'clave-dueno', clave, actorDueno)).rejects.toMatchObject({ status: 400 });
       expect(UsuarioDAO.actualizarContrasena).not.toHaveBeenCalled();
       expect(UsuarioDAO.incrementarTokenVersion).not.toHaveBeenCalled();

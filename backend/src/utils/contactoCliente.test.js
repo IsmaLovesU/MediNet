@@ -27,15 +27,15 @@ describe('contactoCliente', () => {
   });
 
   it('normaliza el correo a minúsculas sin espacios', () => {
-    expect(normalizarCorreo('  Ana@FarmaCom.Test ')).toBe('ana@farmacom.test');
+    expect(normalizarCorreo('  Ana@MediNet.Test ')).toBe('ana@medinet.test');
     expect(normalizarCorreo(undefined)).toBe('');
   });
 
   it.each([
-    ['ana@farmacom.test', true],
-    ['ana@farmacom', false],
-    ['ana farmacom.test', false],
-    [`${'a'.repeat(140)}@farmacom.test`, false],
+    ['ana@medinet.test', true],
+    ['ana@medinet', false],
+    ['ana medinet.test', false],
+    [`${'a'.repeat(140)}@medinet.test`, false],
   ])('valida el correo %p como %p', (correo, esperado) => {
     expect(esCorreoValido(correo)).toBe(esperado);
   });

@@ -37,7 +37,7 @@ export default function EscanerCamaraModal({ onClose, onCodigo }) {
         if (!vigente) return;
         setEstado('error');
         setError(!window.isSecureContext || !navigator.mediaDevices?.getUserMedia
-          ? 'Abre FarmaCom con HTTPS o localhost para usar la cámara.' : mensajeErrorCamara(fallo));
+          ? 'Abre MediNet con HTTPS o localhost para usar la cámara.' : mensajeErrorCamara(fallo));
       },
     });
     return () => { vigente = false; revisionZoom.current += 1; detener(); };

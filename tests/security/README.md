@@ -1,6 +1,6 @@
-# Pruebas de seguridad de FarmaCom
+# Pruebas de seguridad de MediNet
 
-Este directorio contendrá las pruebas dinámicas de seguridad de FarmaCom. El
+Este directorio contendrá las pruebas dinámicas de seguridad de MediNet. El
 objetivo es producir resultados reproducibles y accionables sobre la API, no
 solo ejecutar un escáner. OWASP ZAP será la herramienta principal y sus
 hallazgos se complementarán con comprobaciones explícitas de autenticación,
@@ -9,7 +9,7 @@ autorización vertical y aislamiento de recursos.
 ## Requisitos
 
 - Docker Desktop en ejecución.
-- El ambiente local de FarmaCom configurado con datos ficticios.
+- El ambiente local de MediNet configurado con datos ficticios.
 - La API disponible mediante el servicio `backend` de Docker Compose.
 
 La imagen de ZAP está fijada en la versión `2.17.0` para que distintas
@@ -29,7 +29,7 @@ credenciales porque únicamente comprueba la ruta pública `/api/ping`.
 
 ## Ejecutar la comprobación inicial
 
-Con FarmaCom iniciado mediante Docker Compose, ejecuta:
+Con MediNet iniciado mediante Docker Compose, ejecuta:
 
 ```powershell
 docker compose --env-file .env --env-file tests/security/.env.security -f docker-compose.yml -f docker-compose.security.yml --profile security run --rm zap-security
@@ -54,7 +54,7 @@ esquemas de seguridad compartidos están en `openapi/components`.
 
 Las operaciones que crean, editan, anulan o eliminan información se
 documentarán en un contrato separado y solo se ejecutarán con datos
-desechables. Los campos `x-farmacom-roles` y `x-farmacom-scope` registran la
+desechables. Los campos `x-medinet-roles` y `x-medinet-scope` registran la
 política que posteriormente utilizarán las comprobaciones explícitas de
 autorización.
 
@@ -67,9 +67,9 @@ Configura en `.env.security` un usuario ficticio activo:
 
 ```dotenv
 ZAP_PLAN=plans/authenticated-read.yaml
-ZAP_ADMIN_EMAIL=administrador.pruebas@farmacom.test
+ZAP_ADMIN_EMAIL=administrador.pruebas@medinet.test
 ZAP_ADMIN_PASSWORD=reemplazar_con_clave_local
-SECURITY_INACTIVE_EMAIL=inactivo.pruebas@farmacom.test
+SECURITY_INACTIVE_EMAIL=inactivo.pruebas@medinet.test
 SECURITY_INACTIVE_PASSWORD=reemplazar_con_clave_local
 SECURITY_EXPECT_SECURE_COOKIE=false
 ```
@@ -138,7 +138,7 @@ sucursal con al menos un lote, una venta y una caja. Los identificadores de los
 tres recursos ajenos deben pertenecer a `SECURITY_FOREIGN_BRANCH_ID`:
 
 ```dotenv
-SECURITY_DEPENDENT_EMAIL=dependiente.pruebas@farmacom.test
+SECURITY_DEPENDENT_EMAIL=dependiente.pruebas@medinet.test
 SECURITY_DEPENDENT_PASSWORD=reemplazar_con_clave_local
 SECURITY_OWN_BRANCH_ID=1
 SECURITY_FOREIGN_BRANCH_ID=2
@@ -182,7 +182,7 @@ administrador y selecciona el plan:
 
 ```dotenv
 ZAP_PLAN=plans/active-read.yaml
-ZAP_ADMIN_EMAIL=administrador.pruebas@farmacom.test
+ZAP_ADMIN_EMAIL=administrador.pruebas@medinet.test
 ZAP_ADMIN_PASSWORD=reemplazar_con_clave_local
 ```
 
@@ -431,7 +431,7 @@ Cada hallazgo debe documentar:
 | Confianza | Confirmada, alta, media o baja |
 | Activo afectado | Módulo, método y ruta sin datos sensibles |
 | Evidencia | Solicitud y respuesta sanitizadas |
-| Impacto | Consecuencia técnica y de negocio para FarmaCom |
+| Impacto | Consecuencia técnica y de negocio para MediNet |
 | Referencia | CWE y categoría OWASP aplicable |
 | Mitigación | Cambio concreto recomendado |
 | Responsable | Persona asignada a la corrección |

@@ -1,7 +1,7 @@
 ---
 env:
   contexts:
-    - name: FarmaCom
+    - name: MediNet
       urls:
         - ${ZAP_TARGET_URL}
       includePaths:
@@ -23,7 +23,7 @@ jobs:
   - type: openapi
     parameters:
       apiFile: /zap/wrk/openapi/read-only.yaml
-      context: FarmaCom
+      context: MediNet
       targetUrl: ${ZAP_TARGET_URL}
 
   - type: passiveScan-wait
@@ -35,7 +35,7 @@ jobs:
       template: risk-confidence-html
       reportDir: /zap/wrk/results
       reportFile: smoke.html
-      reportTitle: FarmaCom - comprobación inicial de seguridad
+      reportTitle: MediNet - comprobación inicial de seguridad
       reportDescription: Análisis pasivo de la ruta pública de disponibilidad.
       displayReport: false
     risks:
@@ -54,7 +54,7 @@ jobs:
       template: traditional-json
       reportDir: /zap/wrk/results
       reportFile: smoke.json
-      reportTitle: FarmaCom - comprobación inicial de seguridad
+      reportTitle: MediNet - comprobación inicial de seguridad
       reportDescription: Análisis pasivo de la ruta pública de disponibilidad.
       displayReport: false
     risks:

@@ -71,7 +71,7 @@ describe('migración 003: contactos de clientes', () => {
       INSERT INTO ${esquema}.cliente_telefono (id_cliente, numero)
       VALUES (1, '55551234'), (1, '+50255554321'), (2, '55551234');
       INSERT INTO ${esquema}.cliente_email (id_cliente, correo)
-      VALUES (1, 'ana@farmacom.test'), (1, 'ana.trabajo@farmacom.test'), (2, 'ana@farmacom.test');
+      VALUES (1, 'ana@medinet.test'), (1, 'ana.trabajo@medinet.test'), (2, 'ana@medinet.test');
     `);
 
     await expect(
@@ -79,7 +79,7 @@ describe('migración 003: contactos de clientes', () => {
     ).rejects.toMatchObject({ code: '23505' });
 
     await expect(
-      cliente.query(`INSERT INTO ${esquema}.cliente_email (id_cliente, correo) VALUES (1, 'ANA@farmacom.test')`),
+      cliente.query(`INSERT INTO ${esquema}.cliente_email (id_cliente, correo) VALUES (1, 'ANA@medinet.test')`),
     ).rejects.toMatchObject({ code: '23505' });
   });
 

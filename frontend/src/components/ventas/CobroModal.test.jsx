@@ -99,7 +99,7 @@ describe('CobroModal', () => {
     renderizar({
       metodoPago: 'tarjeta',
       pagoPOS: {
-        external_id: 'farmacom-pos-1',
+        external_id: 'medinet-pos-1',
         estado: 'incidencia',
         referencia_pago: 'pay-123',
       },
@@ -107,7 +107,7 @@ describe('CobroModal', () => {
 
     expect(screen.getByText('Cobro confirmado; venta pendiente')).toBeInTheDocument();
     expect(screen.getByText('pay-123')).toBeInTheDocument();
-    expect(screen.getByText('farmacom-pos-1')).toBeInTheDocument();
+    expect(screen.getByText('medinet-pos-1')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Cancelar' })).toBeEnabled();
 
     await user.click(screen.getByRole('button', { name: 'Conciliar venta' }));

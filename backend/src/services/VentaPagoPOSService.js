@@ -316,7 +316,7 @@ const procesarWebhookRecurrente = async (body, headers) => {
   const evento = RecurrenteService.normalizarEventoWebhook(body);
 
   if (!evento.externalId) {
-    return { procesado: false, razon: 'Evento sin external_id de FarmaCom' };
+    return { procesado: false, razon: 'Evento sin external_id de MediNet' };
   }
 
   return VentaDAO.ejecutarEnTransaccion(async (client) => {

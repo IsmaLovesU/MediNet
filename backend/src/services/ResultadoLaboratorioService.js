@@ -15,7 +15,7 @@ const MESES_VIGENCIA = 6;
 const TAMANO_QR_PUNTOS = 100;
 const MARGEN_QR_PUNTOS = 24;
 const MOTIVO_VENCIMIENTO_AUTOMATICO = 'Vencimiento automático (6 meses)';
-const CORREO_USUARIO_SISTEMA = 'sistema.laboratorio@farmacom.local';
+const CORREO_USUARIO_SISTEMA = 'sistema.laboratorio@medinet.local';
 
 const noEncontrado = (mensaje = 'Resultado no encontrado') => new AppError(mensaje, 404);
 

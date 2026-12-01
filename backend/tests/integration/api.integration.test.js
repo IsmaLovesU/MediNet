@@ -69,13 +69,13 @@ describe('Integración API–PostgreSQL', () => {
     await request(app)
       .post(`${rutaCliente}/correos`)
       .set('Cookie', cookie)
-      .send({ correo: 'Cliente.CI@Farmacom.test' })
+      .send({ correo: 'Cliente.CI@Medinet.test' })
       .expect(201);
 
     await request(app)
       .post(`${rutaCliente}/correos`)
       .set('Cookie', cookie)
-      .send({ correo: 'cliente.ci@farmacom.test' })
+      .send({ correo: 'cliente.ci@medinet.test' })
       .expect(409);
 
     await request(app)
@@ -103,7 +103,7 @@ describe('Integración API–PostgreSQL', () => {
       .toEqual(['55551234']);
 
     expect(correos.body.map(({ correo }) => correo))
-      .toEqual(['cliente.ci@farmacom.test']);
+      .toEqual(['cliente.ci@medinet.test']);
 
     await request(app)
       .delete(rutaCliente)

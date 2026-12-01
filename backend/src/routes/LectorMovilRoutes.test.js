@@ -15,13 +15,13 @@ const usuario = { id_usuario: 7, id_sucursal: 3, token_version: 2, rol: 'dependi
 const app = express();
 app.set('trust proxy', 1);
 app.use(express.json()); app.use('/api/lector-movil', rutas); app.use(errorHandler);
-const preparar = (peticion) => peticion.set('X-Forwarded-Proto', 'https').set('Origin', 'https://farmacom.example');
+const preparar = (peticion) => peticion.set('X-Forwarded-Proto', 'https').set('Origin', 'https://medinet.example');
 const propietario = (peticion) => preparar(peticion).set('Cookie', 'prueba=propietario');
 
 describe('Lector móvil: límites de API', () => {
   const frontendAnterior = process.env.FRONTEND_URL;
   beforeEach(() => {
-    process.env.FRONTEND_URL = 'https://farmacom.example';
+    process.env.FRONTEND_URL = 'https://medinet.example';
     UsuarioDAO.obtenerPorId.mockResolvedValue(usuario);
   });
   afterAll(() => { if (frontendAnterior === undefined) delete process.env.FRONTEND_URL; else process.env.FRONTEND_URL = frontendAnterior; });

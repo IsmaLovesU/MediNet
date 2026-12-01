@@ -28,7 +28,7 @@ export default function LectorMovil() {
   const enlaceValido = /^[a-f0-9-]{36}$/i.test(enlace.id || '') && /^[a-f0-9]{64}$/.test(enlace.clave || '');
   useEffect(() => {
     activo.current = true;
-    document.title = 'Lector del celular · FarmaCom';
+    document.title = 'Lector del celular · MediNet';
     // No guardar la credencial en historial, almacenamiento local o logs.
     window.history.replaceState(null, '', window.location.pathname);
     return () => { activo.current = false; };
@@ -116,7 +116,7 @@ export default function LectorMovil() {
   const seguro = window.isSecureContext && window.location.protocol === 'https:';
   return <main className={styles.page}>
     <div className={styles.surface}>
-      <header><span translate="no">FarmaCom</span><h1>Lector del celular</h1></header>
+      <header><span translate="no">MediNet</span><h1>Lector del celular</h1></header>
       {!seguro ? <p role="alert">Abre el QR desde la computadora. Si el enlace no funciona, pide ayuda al encargado para habilitar la conexión con el celular.</p> : !enlaceValido || terminado ? <p>En la computadora, pulsa «Usar celular» y abre el nuevo QR para conectar este teléfono.</p> : !credencial ? <>
         <p>Usa este teléfono para leer los códigos de los productos en tu computadora.</p>
         <button type="button" disabled={ocupado} onClick={conectar}>{ocupado ? <LoaderCircle size={18} aria-hidden="true" className={styles.spinner} /> : <Camera size={20} aria-hidden="true" />}Usar cámara</button>

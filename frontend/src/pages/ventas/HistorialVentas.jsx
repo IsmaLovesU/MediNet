@@ -61,7 +61,7 @@ export default function HistorialVentas() {
     return siguientes;
   });
 
-  useEffect(() => { document.title = 'Historial de ventas · FarmaCom'; }, []);
+  useEffect(() => { document.title = 'Historial de ventas · MediNet'; }, []);
 
   const total = paginacion?.total ?? datos.length;
 

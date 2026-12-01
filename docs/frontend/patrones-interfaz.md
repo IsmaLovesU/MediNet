@@ -1,6 +1,6 @@
 # Patrones de interfaz del frontend
 
-Esta guía es la fuente de verdad para crear o rediseñar pantallas de FarmaCom. Su objetivo es que tablas, formularios, diálogos y estados asíncronos se comporten igual en todos los módulos, con soporte completo de teclado y tecnologías de asistencia.
+Esta guía es la fuente de verdad para crear o rediseñar pantallas de MediNet. Su objetivo es que tablas, formularios, diálogos y estados asíncronos se comporten igual en todos los módulos, con soporte completo de teclado y tecnologías de asistencia.
 
 ## Fundamentos compartidos
 

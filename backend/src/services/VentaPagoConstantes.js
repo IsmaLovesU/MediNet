@@ -45,7 +45,7 @@ const CODIGOS_ESTADO_PAGO_POS = Object.freeze({
 
 const MONEDA_PAGO_POS = 'GTQ';
 const PROVEEDOR_PAGO_POS = 'recurrente';
-const PREFIJO_EXTERNAL_ID_POS = 'farmacom-pos-';
+const PREFIJO_EXTERNAL_ID_POS = 'medinet-pos-';
 
 module.exports = {
   METODOS_PAGO,

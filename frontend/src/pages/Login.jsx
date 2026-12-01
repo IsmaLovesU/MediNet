@@ -20,7 +20,7 @@ export default function Login() {
   const [cargando, setCargando] = useState(false);
 
   useEffect(() => {
-    document.title = 'Iniciar sesión · FarmaCom';
+    document.title = 'Iniciar sesión · MediNet';
   }, []);
 
   useEffect(() => {
@@ -71,7 +71,7 @@ export default function Login() {
           <FondoParticulas colorFondo="#005147" colorPunto="#ffffff" />
           <div>
             <p className={styles.eyebrow}>Farmacia San Gabriel</p>
-            <h1 id="login-brand-title" translate="no">FarmaCom</h1>
+            <h1 id="login-brand-title" translate="no">MediNet</h1>
           </div>
 
           <p className={styles.brandDescription}>
@@ -81,7 +81,7 @@ export default function Login() {
 
         <section className={styles.formPanel} aria-labelledby="login-title">
           <header className={styles.formHeader}>
-            <p className={styles.mobileBrand} translate="no">FarmaCom</p>
+            <p className={styles.mobileBrand} translate="no">MediNet</p>
             <h2 id="login-title">Iniciar sesión</h2>
             <p>Usa las credenciales asignadas por administración.</p>
           </header>
@@ -100,7 +100,7 @@ export default function Login() {
                   spellCheck="false"
                   value={correo}
                   onChange={(event) => setCorreo(event.target.value)}
-                  placeholder="nombre@farmacom.com…"
+                  placeholder="nombre@medinet.com…"
                   aria-invalid={Boolean(error)}
                   aria-describedby={error ? 'login-error' : undefined}
                   autoFocus

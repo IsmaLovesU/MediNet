@@ -22,7 +22,7 @@ const acciones = {
 const usarContactos = (estado = {}) => {
   useContactosCliente.mockReturnValue({
     telefonos: [{ id_telefono: 1, numero: '55551234' }],
-    correos: [{ id_email: 7, correo: 'ana@farmacom.test' }],
+    correos: [{ id_email: 7, correo: 'ana@medinet.test' }],
     cargando: false,
     error: null,
     ...acciones,
@@ -56,7 +56,7 @@ describe('ClienteContactosModal', () => {
     expect(screen.getByRole('dialog', { name: 'Contactos' })).toBeInTheDocument();
     expect(screen.getByText('Ana López')).toBeInTheDocument();
     expect(screen.getByText('5555-1234')).toBeInTheDocument();
-    expect(screen.getByText('ana@farmacom.test')).toBeInTheDocument();
+    expect(screen.getByText('ana@medinet.test')).toBeInTheDocument();
     expect(useContactosCliente).toHaveBeenCalledWith(3);
   });
 
@@ -112,10 +112,10 @@ describe('ClienteContactosModal', () => {
     }));
     renderizar();
 
-    await user.type(screen.getByRole('textbox', { name: 'Nuevo correo' }), 'ANA@farmacom.test');
+    await user.type(screen.getByRole('textbox', { name: 'Nuevo correo' }), 'ANA@medinet.test');
     await user.click(screen.getAllByRole('button', { name: 'Agregar' })[1]);
 
-    expect(acciones.agregarCorreo).toHaveBeenCalledWith('ANA@farmacom.test');
+    expect(acciones.agregarCorreo).toHaveBeenCalledWith('ANA@medinet.test');
     expect(await screen.findByRole('status')).toHaveTextContent('El cliente ya tiene registrado ese correo');
   });
 
@@ -124,7 +124,7 @@ describe('ClienteContactosModal', () => {
     acciones.agregarCorreo.mockRejectedValue(new Error('Network Error'));
     renderizar();
 
-    await user.type(screen.getByRole('textbox', { name: 'Nuevo correo' }), 'otro@farmacom.test');
+    await user.type(screen.getByRole('textbox', { name: 'Nuevo correo' }), 'otro@medinet.test');
     await user.click(screen.getAllByRole('button', { name: 'Agregar' })[1]);
 
     expect(await screen.findByRole('status')).toHaveTextContent('No se pudo agregar');
@@ -163,7 +163,7 @@ describe('ClienteContactosModal', () => {
     const user = userEvent.setup();
     renderizar();
 
-    await user.click(screen.getByRole('button', { name: 'Editar correo ana@farmacom.test' }));
+    await user.click(screen.getByRole('button', { name: 'Editar correo ana@medinet.test' }));
     await user.click(screen.getByRole('button', { name: 'Guardar correo' }));
 
     expect(acciones.actualizarCorreo).not.toHaveBeenCalled();
@@ -177,17 +177,17 @@ describe('ClienteContactosModal', () => {
     }));
     renderizar();
 
-    await user.click(screen.getByRole('button', { name: 'Editar correo ana@farmacom.test' }));
-    const campo = screen.getByRole('textbox', { name: 'Editar correo ana@farmacom.test' });
+    await user.click(screen.getByRole('button', { name: 'Editar correo ana@medinet.test' }));
+    const campo = screen.getByRole('textbox', { name: 'Editar correo ana@medinet.test' });
     await user.clear(campo);
-    await user.type(campo, 'repetido@farmacom.test');
+    await user.type(campo, 'repetido@medinet.test');
     await user.click(screen.getByRole('button', { name: 'Guardar correo' }));
 
-    expect(acciones.actualizarCorreo).toHaveBeenCalledWith(7, 'repetido@farmacom.test');
+    expect(acciones.actualizarCorreo).toHaveBeenCalledWith(7, 'repetido@medinet.test');
     expect(await screen.findByRole('status')).toHaveTextContent('El cliente ya tiene registrado ese correo');
 
     await user.click(screen.getByRole('button', { name: 'Cancelar edición' }));
-    expect(screen.getByText('ana@farmacom.test')).toBeInTheDocument();
+    expect(screen.getByText('ana@medinet.test')).toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
@@ -199,8 +199,8 @@ describe('ClienteContactosModal', () => {
 
     await user.click(screen.getByRole('button', { name: 'Eliminar teléfono 5555-1234' }));
     await user.click(screen.getByRole('button', { name: 'Confirmar eliminar teléfono 5555-1234' }));
-    await user.click(screen.getByRole('button', { name: 'Eliminar correo ana@farmacom.test' }));
-    await user.click(screen.getByRole('button', { name: 'Confirmar eliminar correo ana@farmacom.test' }));
+    await user.click(screen.getByRole('button', { name: 'Eliminar correo ana@medinet.test' }));
+    await user.click(screen.getByRole('button', { name: 'Confirmar eliminar correo ana@medinet.test' }));
 
     expect(acciones.eliminarTelefono).toHaveBeenCalledWith(1);
     expect(acciones.eliminarCorreo).toHaveBeenCalledWith(7);

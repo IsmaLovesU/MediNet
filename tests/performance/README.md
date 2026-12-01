@@ -1,4 +1,4 @@
-# Pruebas de rendimiento de FarmaCom
+# Pruebas de rendimiento de MediNet
 
 Este directorio contiene las pruebas de carga y estrés ejecutadas con Grafana k6. La prueba de humo comprueba primero que k6 puede autenticarse mediante la cookie `auth_token` y consultar una ruta protegida.
 

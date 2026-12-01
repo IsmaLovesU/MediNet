@@ -173,7 +173,7 @@ describe('almacenamientoLocal', () => {
       const resultado = await elegirCarpetaRaiz();
 
       expect(window.showDirectoryPicker).toHaveBeenCalledWith({
-        id: 'farmacom-laboratorio',
+        id: 'medinet-laboratorio',
         mode: 'readwrite',
       });
       expect(resultado).toBe(handleFalso);

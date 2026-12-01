@@ -32,7 +32,7 @@ export default function AdministracionCajas() {
 
   const hayCambios = mostrarModal && (formulario.nombre !== (cajaEditando?.nombre || '') || formulario.id_sucursal !== String(cajaEditando?.id_sucursal || usuario?.id_sucursal || ''));
   useAvisoCambiosCaja(hayCambios);
-  useEffect(() => { document.title = 'Administración de cajas · FarmaCom'; }, []);
+  useEffect(() => { document.title = 'Administración de cajas · MediNet'; }, []);
   const cerrarModal = () => { if (!guardando && (!hayCambios || confirmarDescartarCambiosCaja())) setMostrarModal(false); };
 
   const cajasFiltradas = useMemo(() => {

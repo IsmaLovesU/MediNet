@@ -8,7 +8,7 @@ import styles from '../../styles/ReportsUI.module.css';
 
 export default function Rentabilidad() {
   React.useEffect(() => {
-    document.title = 'Rentabilidad por sucursal · FarmaCom';
+    document.title = 'Rentabilidad por sucursal · MediNet';
   }, []);
 
   const {

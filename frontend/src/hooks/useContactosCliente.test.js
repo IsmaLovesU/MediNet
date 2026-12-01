@@ -29,7 +29,7 @@ describe('useContactosCliente', () => {
   it('carga teléfonos y correos del cliente en paralelo', async () => {
     responderContactos({
       telefonos: [{ id_telefono: 1, numero: '55551234' }],
-      correos: [{ id_email: 1, correo: 'ana@farmacom.test' }],
+      correos: [{ id_email: 1, correo: 'ana@medinet.test' }],
     });
 
     const { result } = renderHook(() => useContactosCliente(3));
@@ -38,7 +38,7 @@ describe('useContactosCliente', () => {
     expect(api.get).toHaveBeenCalledWith('/clientes/3/telefonos');
     expect(api.get).toHaveBeenCalledWith('/clientes/3/correos');
     expect(result.current.telefonos).toEqual([{ id_telefono: 1, numero: '55551234' }]);
-    expect(result.current.correos).toEqual([{ id_email: 1, correo: 'ana@farmacom.test' }]);
+    expect(result.current.correos).toEqual([{ id_email: 1, correo: 'ana@medinet.test' }]);
   });
 
   it('usa listas vacías si la API no devuelve datos', async () => {
@@ -107,24 +107,24 @@ describe('useContactosCliente', () => {
   });
 
   it('agrega, actualiza y elimina correos del cliente', async () => {
-    responderContactos({ correos: [{ id_email: 9, correo: 'otro@farmacom.test' }] });
+    responderContactos({ correos: [{ id_email: 9, correo: 'otro@medinet.test' }] });
     const { result } = renderHook(() => useContactosCliente(3));
     await waitFor(() => expect(result.current.correos).toHaveLength(1));
 
-    api.post.mockResolvedValue({ data: { id_email: 1, correo: 'ana@farmacom.test' } });
+    api.post.mockResolvedValue({ data: { id_email: 1, correo: 'ana@medinet.test' } });
     await act(async () => {
-      await result.current.agregarCorreo('ana@farmacom.test');
+      await result.current.agregarCorreo('ana@medinet.test');
     });
-    expect(api.post).toHaveBeenCalledWith('/clientes/3/correos', { correo: 'ana@farmacom.test' });
+    expect(api.post).toHaveBeenCalledWith('/clientes/3/correos', { correo: 'ana@medinet.test' });
 
-    api.put.mockResolvedValue({ data: { id_email: 1, correo: 'ana.nueva@farmacom.test' } });
+    api.put.mockResolvedValue({ data: { id_email: 1, correo: 'ana.nueva@medinet.test' } });
     await act(async () => {
-      await result.current.actualizarCorreo(1, 'ana.nueva@farmacom.test');
+      await result.current.actualizarCorreo(1, 'ana.nueva@medinet.test');
     });
-    expect(api.put).toHaveBeenCalledWith('/clientes/3/correos/1', { correo: 'ana.nueva@farmacom.test' });
+    expect(api.put).toHaveBeenCalledWith('/clientes/3/correos/1', { correo: 'ana.nueva@medinet.test' });
     expect(result.current.correos).toEqual([
-      { id_email: 9, correo: 'otro@farmacom.test' },
-      { id_email: 1, correo: 'ana.nueva@farmacom.test' },
+      { id_email: 9, correo: 'otro@medinet.test' },
+      { id_email: 1, correo: 'ana.nueva@medinet.test' },
     ]);
 
     api.delete.mockResolvedValue({});
@@ -132,7 +132,7 @@ describe('useContactosCliente', () => {
       await result.current.eliminarCorreo(1);
     });
     expect(api.delete).toHaveBeenCalledWith('/clientes/3/correos/1');
-    expect(result.current.correos).toEqual([{ id_email: 9, correo: 'otro@farmacom.test' }]);
+    expect(result.current.correos).toEqual([{ id_email: 9, correo: 'otro@medinet.test' }]);
   });
 
   it('propaga el error del backend y conserva la lista si falla una acción', async () => {

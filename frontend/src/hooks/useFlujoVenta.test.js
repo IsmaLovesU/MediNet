@@ -237,7 +237,7 @@ describe('useFlujoVenta', () => {
 
   it('completa la venta cuando el POS confirma el pago', async () => {
     const opciones = crearOpciones();
-    crearPagoPOS.mockResolvedValue({ external_id: 'farmacom-pos-1', estado: 'pendiente' });
+    crearPagoPOS.mockResolvedValue({ external_id: 'medinet-pos-1', estado: 'pendiente' });
     obtenerEstadoPagoPOS.mockResolvedValue({ estado: 'pagado', id_venta: 40 });
     obtenerVentaPorId.mockResolvedValue(venta);
     const { result } = usarFlujo(opciones);
@@ -245,7 +245,7 @@ describe('useFlujoVenta', () => {
     await iniciarCobroConTarjeta(result);
 
     await waitFor(() => expect(result.current.modalActivo).toBe('comprobante'));
-    expect(obtenerEstadoPagoPOS).toHaveBeenCalledWith('farmacom-pos-1');
+    expect(obtenerEstadoPagoPOS).toHaveBeenCalledWith('medinet-pos-1');
     expect(obtenerVentaPorId).toHaveBeenCalledWith(40);
     expect(result.current.ventaCompletada).toEqual(venta);
     expect(opciones.vaciarCarrito).toHaveBeenCalledTimes(1);
@@ -258,7 +258,7 @@ describe('useFlujoVenta', () => {
       carritoId: 'carrito-1',
       onRecuperarCarrito,
       pagosPOSAbiertos: [{
-        external_id: 'farmacom-pos-recuperado',
+        external_id: 'medinet-pos-recuperado',
         estado: 'procesando',
         total: '20.00',
         carrito_origen_id: 'carrito-2',
@@ -266,12 +266,12 @@ describe('useFlujoVenta', () => {
     }));
 
     await waitFor(() => expect(result.current.pagoPOS?.external_id)
-      .toBe('farmacom-pos-recuperado'));
+      .toBe('medinet-pos-recuperado'));
 
     expect(result.current.metodoPago).toBe('tarjeta');
     expect(result.current.modalActivo).toBe('cobro');
     expect(crearPagoPOS).not.toHaveBeenCalled();
-    expect(obtenerEstadoPagoPOS).toHaveBeenCalledWith('farmacom-pos-recuperado');
+    expect(obtenerEstadoPagoPOS).toHaveBeenCalledWith('medinet-pos-recuperado');
     expect(onRecuperarCarrito).toHaveBeenCalledWith('carrito-2');
   });
 
@@ -286,7 +286,7 @@ describe('useFlujoVenta', () => {
   });
 
   it('no deja cerrar ni reenviar el cobro mientras espera la confirmación del POS', async () => {
-    crearPagoPOS.mockResolvedValue({ external_id: 'farmacom-pos-1', estado: 'pendiente' });
+    crearPagoPOS.mockResolvedValue({ external_id: 'medinet-pos-1', estado: 'pendiente' });
     obtenerEstadoPagoPOS.mockResolvedValue({ estado: 'pendiente' });
     const { result } = usarFlujo(crearOpciones());
     await iniciarCobroConTarjeta(result);
@@ -299,7 +299,7 @@ describe('useFlujoVenta', () => {
   });
 
   it.each(['rechazado', 'cancelado', 'fallido'])('permite reintentar si el POS reporta el pago %s', async (estado) => {
-    crearPagoPOS.mockResolvedValue({ external_id: 'farmacom-pos-1', estado: 'pendiente' });
+    crearPagoPOS.mockResolvedValue({ external_id: 'medinet-pos-1', estado: 'pendiente' });
     obtenerEstadoPagoPOS.mockResolvedValue({ estado });
     const { result } = usarFlujo(crearOpciones());
 
@@ -311,9 +311,9 @@ describe('useFlujoVenta', () => {
 
   it('conserva las referencias y concilia la venta sin iniciar otro cobro', async () => {
     const opciones = crearOpciones();
-    crearPagoPOS.mockResolvedValue({ external_id: 'farmacom-pos-1', estado: 'pendiente' });
+    crearPagoPOS.mockResolvedValue({ external_id: 'medinet-pos-1', estado: 'pendiente' });
     obtenerEstadoPagoPOS.mockResolvedValue({
-      external_id: 'farmacom-pos-1',
+      external_id: 'medinet-pos-1',
       estado: 'incidencia',
       referencia_pago: 'pay-123',
     });
@@ -328,14 +328,14 @@ describe('useFlujoVenta', () => {
 
     await act(async () => result.current.conciliarVentaPOS());
 
-    expect(conciliarPagoPOS).toHaveBeenCalledWith('farmacom-pos-1');
+    expect(conciliarPagoPOS).toHaveBeenCalledWith('medinet-pos-1');
     expect(crearPagoPOS).toHaveBeenCalledTimes(1);
     expect(result.current.modalActivo).toBe('comprobante');
     expect(opciones.vaciarCarrito).toHaveBeenCalledOnce();
   });
 
   it('muestra el error si no puede verificar el estado del pago', async () => {
-    crearPagoPOS.mockResolvedValue({ external_id: 'farmacom-pos-1', estado: 'pendiente' });
+    crearPagoPOS.mockResolvedValue({ external_id: 'medinet-pos-1', estado: 'pendiente' });
     obtenerEstadoPagoPOS.mockRejectedValue(new Error(''));
     const { result } = usarFlujo(crearOpciones());
 
@@ -345,7 +345,7 @@ describe('useFlujoVenta', () => {
   });
 
   it('muestra el error si no puede cargar el comprobante del pago aprobado', async () => {
-    crearPagoPOS.mockResolvedValue({ external_id: 'farmacom-pos-1', estado: 'pendiente' });
+    crearPagoPOS.mockResolvedValue({ external_id: 'medinet-pos-1', estado: 'pendiente' });
     obtenerEstadoPagoPOS.mockResolvedValue({ estado: 'pagado', id_venta: 40 });
     obtenerVentaPorId.mockRejectedValue(new Error(''));
     const { result } = usarFlujo(crearOpciones());

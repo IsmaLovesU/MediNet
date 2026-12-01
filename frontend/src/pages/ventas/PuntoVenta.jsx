@@ -80,7 +80,7 @@ export default function PuntoVenta() {
   const [mostrandoNuevoCliente, setMostrandoNuevoCliente] = useState(false);
 
   useEffect(() => {
-    document.title = 'Punto de venta · FarmaCom';
+    document.title = 'Punto de venta · MediNet';
   }, []);
 
   const actualizarBusquedaProducto = useCallback((valor) => {

@@ -94,11 +94,11 @@ describe('ClienteContactoController', () => {
       const res = mockResponse();
 
       await ClienteContactoController.crearCorreo(
-        { params: { id: '3' }, body: { correo: 'ana@farmacom.test' } },
+        { params: { id: '3' }, body: { correo: 'ana@medinet.test' } },
         res,
       );
 
-      expect(ClienteContactoService.agregarCorreo).toHaveBeenCalledWith(3, 'ana@farmacom.test');
+      expect(ClienteContactoService.agregarCorreo).toHaveBeenCalledWith(3, 'ana@medinet.test');
       expect(res.status).toHaveBeenCalledWith(201);
     });
 
@@ -107,11 +107,11 @@ describe('ClienteContactoController', () => {
       const res = mockResponse();
 
       await ClienteContactoController.actualizarCorreo(
-        { params: { id: '3', id_email: '4' }, body: { correo: 'nuevo@farmacom.test' } },
+        { params: { id: '3', id_email: '4' }, body: { correo: 'nuevo@medinet.test' } },
         res,
       );
 
-      expect(ClienteContactoService.actualizarCorreo).toHaveBeenCalledWith(3, 4, 'nuevo@farmacom.test');
+      expect(ClienteContactoService.actualizarCorreo).toHaveBeenCalledWith(3, 4, 'nuevo@medinet.test');
     });
 
     it('elimina un correo del cliente', async () => {

@@ -3,7 +3,7 @@ const CAMPOS = ['q', 'pagina', 'limite', 'estado', 'laboratorio'];
 export function destinoPacientes(params) {
   const regreso = params.get('regreso');
   if (!regreso || !/^\/laboratorio\/pacientes(?:\?|$)/.test(regreso)) return LISTADO;
-  const url = new URL(regreso, 'https://farmacom.local');
+  const url = new URL(regreso, 'https://medinet.local');
   if (url.pathname !== LISTADO) return LISTADO;
   const filtros = new URLSearchParams();
   CAMPOS.forEach(campo => {

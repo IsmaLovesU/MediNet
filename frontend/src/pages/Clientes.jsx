@@ -70,7 +70,7 @@ export default function Clientes() {
   }, [idHistorial, clienteHistorial?.id_cliente]);
 
   useEffect(() => {
-    document.title = 'Clientes · FarmaCom';
+    document.title = 'Clientes · MediNet';
   }, []);
 
   useEffect(() => {

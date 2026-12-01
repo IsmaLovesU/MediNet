@@ -103,7 +103,7 @@ export default function Inventario() {
   } = useLotes();
 
   useEffect(() => {
-    document.title = 'Existencias · FarmaCom';
+    document.title = 'Existencias · MediNet';
   }, []);
 
   const codigoSugerido = useMemo(

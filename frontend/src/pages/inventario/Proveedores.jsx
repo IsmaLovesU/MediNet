@@ -40,7 +40,7 @@ export default function Proveedores() {
   const hayCambios = formulario.nombre !== formularioBase.nombre;
 
   useEffect(() => {
-    document.title = 'Proveedores · FarmaCom';
+    document.title = 'Proveedores · MediNet';
   }, []);
 
   const actualizarParametro = (nombre, valor, valorInicial = '') => {

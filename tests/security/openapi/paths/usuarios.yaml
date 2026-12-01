@@ -2,7 +2,7 @@ coleccion:
   get:
     tags: [Usuarios]
     operationId: obtenerUsuarios
-    x-farmacom-roles: [dueno, administrador]
+    x-medinet-roles: [dueno, administrador]
     responses:
       '200': { $ref: '../components/responses.yaml#/RespuestaExitosa' }
       '401': { $ref: '../components/responses.yaml#/NoAutenticado' }
@@ -11,7 +11,7 @@ porSucursal:
   get:
     tags: [Usuarios]
     operationId: obtenerUsuariosPorSucursal
-    x-farmacom-roles: [dueno, administrador]
+    x-medinet-roles: [dueno, administrador]
     parameters:
       - { $ref: '../components/parameters.yaml#/IdSucursal' }
     responses:

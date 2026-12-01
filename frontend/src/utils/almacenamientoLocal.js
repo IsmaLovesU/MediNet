@@ -5,7 +5,7 @@
 // del navegador y solo puede volver a pedirse dentro de un gesto de usuario
 // (click), por eso expone verificarPermiso/solicitarPermiso por separado.
 
-const DB_NOMBRE = 'farmacom-laboratorio';
+const DB_NOMBRE = 'medinet-laboratorio';
 const DB_VERSION = 1;
 const ALMACEN_CONFIGURACION = 'configuracion';
 const ALMACEN_RESPALDOS = 'respaldos';
@@ -75,7 +75,7 @@ export const verificarPermiso = async (handle) => {
 export const solicitarPermiso = async (handle) => handle.requestPermission({ mode: 'readwrite' });
 
 export const elegirCarpetaRaiz = async () => {
-  const handle = await window.showDirectoryPicker({ id: 'farmacom-laboratorio', mode: 'readwrite' });
+  const handle = await window.showDirectoryPicker({ id: 'medinet-laboratorio', mode: 'readwrite' });
   await guardarCarpetaRaiz(handle);
   return handle;
 };

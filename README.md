@@ -10,7 +10,7 @@
 
 ## Descripción del proyecto
 
-Este repositorio contiene el proceso de análisis, diseño e implementación realizado para el proyecto del curso Ingeniería de Software 1. El trabajo se desarrolla para la cadena de farmacias **San Gabriel**, con el objetivo de analizar sus procesos actuales, identificar áreas de oportunidad y construir un sistema de gestión farmacéutica (**FarmaCom**).
+Este repositorio contiene el proceso de análisis, diseño e implementación realizado para el proyecto del curso Ingeniería de Software 1. El trabajo se desarrolla para la cadena de farmacias **San Gabriel**, con el objetivo de analizar sus procesos actuales, identificar áreas de oportunidad y construir un sistema de gestión farmacéutica (**MediNet**).
 
 El sistema incluye autenticación con roles, gestión de sucursales, gestión de usuarios y un inventario de productos, todo desplegado mediante contenedores Docker.
 
@@ -213,7 +213,7 @@ docker compose down -v
 
 ## Comandos útiles
 
-### Despliegue de producción en farmacom.website
+### Despliegue de producción en medinet.example
 
 El servidor usa Nginx como único proxy HTTPS. La aplicación se ejecuta con el
 archivo de Compose de producción, que deja PostgreSQL sin publicar y enlaza el
@@ -230,7 +230,7 @@ Las variables mínimas específicas del entorno son:
 
 ```env
 NODE_ENV=production
-FRONTEND_URL=https://farmacom.website
+FRONTEND_URL=https://medinet.example
 TRUST_PROXY_HOPS=1
 VITE_API_URL=/api
 VITE_LECTOR_TUNEL_PRIVADO=false
@@ -249,8 +249,8 @@ se guardan en memoria y se pierden al reiniciar ese contenedor.
 Comprobaciones posteriores al despliegue:
 
 ```bash
-curl --fail https://farmacom.website/api/health
-curl --fail https://farmacom.website/lector-movil
+curl --fail https://medinet.example/api/health
+curl --fail https://medinet.example/lector-movil
 docker compose -f docker-compose.production.yml ps
 ```
 
@@ -276,7 +276,7 @@ Antes de desplegar sobre una instalación existente se debe crear un respaldo:
 
 ```bash
 mkdir -p respaldos
-docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' > respaldos/farmacom-antes-del-despliegue.dump
+docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' > respaldos/medinet-antes-del-despliegue.dump
 ```
 
 En el archivo `.env` del servidor se debe confirmar antes del despliegue:
@@ -314,7 +314,7 @@ curl --fail http://localhost:5173/
 
 # Cómo acceder al sistema desplegado en el servidor
 
-Ingresar a la siguiente dirección: https://farmacom.website/login
+Ingresar a la siguiente dirección: https://medinet.example/login
 
 El usuario de acceso para desarrollo se compartirá por otro medio para mayor seguridad.
 

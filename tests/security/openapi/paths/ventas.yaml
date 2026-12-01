@@ -2,7 +2,7 @@ coleccion:
   get:
     tags: [Ventas]
     operationId: obtenerVentas
-    x-farmacom-roles: [dueno, administrador, dependiente]
+    x-medinet-roles: [dueno, administrador, dependiente]
     parameters:
       - { $ref: '../components/parameters.yaml#/FiltroIdSucursal' }
       - name: id_cliente
@@ -22,7 +22,7 @@ porId:
   get:
     tags: [Ventas]
     operationId: obtenerVentaPorId
-    x-farmacom-roles: [dueno, administrador, dependiente]
+    x-medinet-roles: [dueno, administrador, dependiente]
     parameters:
       - { $ref: '../components/parameters.yaml#/Id' }
     responses:
@@ -34,7 +34,7 @@ estadoPagoPos:
   get:
     tags: [Ventas]
     operationId: obtenerEstadoPagoPos
-    x-farmacom-roles: [dueno, administrador, dependiente]
+    x-medinet-roles: [dueno, administrador, dependiente]
     parameters:
       - name: externalId
         in: path

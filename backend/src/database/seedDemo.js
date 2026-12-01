@@ -98,10 +98,10 @@ const ejecutarSeedDemo = async ({
     await cliente.query('BEGIN');
     await cliente.query(
       `SELECT
-         set_config('farmacom.seed.dueno_hash', $1, true),
-         set_config('farmacom.seed.laboratorista_hash', $2, true),
-         set_config('farmacom.seed.administrador_hash', $3, true),
-         set_config('farmacom.seed.dependiente_hash', $4, true)`,
+         set_config('medinet.seed.dueno_hash', $1, true),
+         set_config('medinet.seed.laboratorista_hash', $2, true),
+         set_config('medinet.seed.administrador_hash', $3, true),
+         set_config('medinet.seed.dependiente_hash', $4, true)`,
       [hashDueno, hashLaboratorista, hashAdministrador, hashDependiente],
     );
     await cliente.query(contenido);

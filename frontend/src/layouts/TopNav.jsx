@@ -16,7 +16,7 @@ export default function TopNav({ sidebarAbierta, superpuesta = false, onAbrirSid
   const { area, pagina, destino } = contextoNavegacion(pathname);
   const esDetalleLotes = /^\/inventario\/productos\/[^/]+\/lotes$/.test(pathname);
   const regreso = esDetalleLotes ? destinoExistencias(new URLSearchParams(search)) : /^\/laboratorio\/pacientes\/[^/]+\/?$/.test(pathname) ? destinoPacientes(new URLSearchParams(search)) : destino;
-  const nombre = usuario?.nombre_usuario || 'Usuario FarmaCom';
+  const nombre = usuario?.nombre_usuario || 'Usuario MediNet';
   const iniciales = nombre.split(' ').filter(Boolean).slice(0,2).map(parte => parte[0]).join('').toLocaleUpperCase('es-GT');
   const fecha = new Date();
   const fechaCorta = new Intl.DateTimeFormat('es-GT', {day: 'numeric', month: 'long', timeZone: 'America/Guatemala'}).format(fecha);

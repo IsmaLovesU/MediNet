@@ -1,6 +1,6 @@
 const validar = require('./contrasenaValidator');
 describe('política de contraseñas nuevas', () => {
-    it.each(['123456', 'passwordpassword', 'FarmaCom123456789', 'AAAAAAAAAAAAAAA', '123456789012345'])('rechaza la clave predecible %s', (clave) => {
+    it.each(['123456', 'passwordpassword', 'FarmaCom123456789', 'MediNet123456789', 'AAAAAAAAAAAAAAA', '123456789012345'])('rechaza la clave predecible %s', (clave) => {
         expect(() => validar(clave)).toThrow();
     });
     it('acepta una frase sin exigir números ni símbolos', () => {

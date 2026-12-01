@@ -101,7 +101,7 @@ class UsuarioDAO {
 
     async bloquearProteccionDuenos(client) {
         await client.query(
-            "SELECT pg_advisory_xact_lock(hashtext('farmacom_ultimo_dueno_activo'))",
+            "SELECT pg_advisory_xact_lock(hashtext('medinet_ultimo_dueno_activo'))",
         );
     }
 

@@ -34,7 +34,7 @@ export default function LectorMovilDialog({ abierto, sesion, cargando, error, ab
             <output className={styles.verificacion}>{sesion.verificacion}</output>
             <button className={`${styles.button} ${styles.primary}`} type="button" disabled={cargando} onClick={confirmar}>{cargando && <LoaderCircle size={18} className={styles.spinner} aria-hidden="true" />}Confirmar teléfono</button>
           </>}
-          {sesion.confirmado && <p>El teléfono está vinculado a tu sesión de FarmaCom. Destino actual: {nombresDestino[destino]}.</p>}
+          {sesion.confirmado && <p>El teléfono está vinculado a tu sesión de MediNet. Destino actual: {nombresDestino[destino]}.</p>}
           {sesion.confirmado && <p>Se desconecta tras {sesion.inactividadMinutos} minutos sin lecturas. Puedes usarlo hasta las {new Intl.DateTimeFormat('es-GT', { hour: '2-digit', minute: '2-digit' }).format(new Date(sesion.limiteJornada))}.</p>}
           <button className={styles.button} type="button" onClick={desconectar}>Desconectar celular</button>
         </>}

@@ -10,7 +10,7 @@ const COMUNES = new Set([
     'password1234567890', 'qwertyuiopasdfgh', 'qwertyuiopasdfghjkl',
     'qwertyuiop123456', 'asdfghjklqwertyuiop', 'iloveyouiloveyou',
     'contraseñacontraseña', 'contrasenacontrasena', 'administrador123',
-    'administrador1234', 'administrador12345', 'abcdefghijklmnop', 'farmacomfarmacom',
+    'administrador1234', 'administrador12345', 'abcdefghijklmnop', 'farmacomfarmacom', 'medinetmedinet',
 ]);
 
 const validarContrasena = (valor) => {
@@ -22,8 +22,8 @@ const validarContrasena = (valor) => {
         throw new AppError('La contraseña es demasiado larga. Usa una más corta.', 400);
     }
     const comparable = contrasena.toLocaleLowerCase('es');
-    const varianteFarmaCom = /^farma[\s_-]*com[\s\d!@#$%._-]*$/i.test(comparable);
-    if (COMUNES.has(comparable) || varianteFarmaCom || /^(.)\1+$/u.test(contrasena)) {
+    const varianteMarca = /^(?:farma[\s_-]*com|medi[\s_-]*net)[\s\d!@#$%._-]*$/i.test(comparable);
+    if (COMUNES.has(comparable) || varianteMarca || /^(.)\1+$/u.test(contrasena)) {
         throw new AppError('Esta contraseña es demasiado común o predecible. Usa una frase larga y única.', 400);
     }
     return contrasena;

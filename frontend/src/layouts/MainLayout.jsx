@@ -6,7 +6,7 @@ import './Navigation.css';
 import cajaStyles from '../pages/caja/CajaShell.module.css';
 
 const ANCHO_ESCRITORIO = 1100;
-const CLAVE_PREFERENCIA_SIDEBAR = 'farmacom:sidebar-abierta';
+const CLAVE_PREFERENCIA_SIDEBAR = 'medinet:sidebar-abierta';
 
 const detectarEscritorio = () =>
   typeof window === 'undefined' || window.innerWidth >= ANCHO_ESCRITORIO;

@@ -72,8 +72,8 @@ claves predeterminadas ni se imprimen en logs.
 | --- | --- | --- |
 | Dueña | `dueno@farma.com` | `DEMO_DUENO_PASSWORD` |
 | Laboratorista, Salamá | `laboratorista@farma.com` | `DEMO_LABORATORISTA_PASSWORD` |
-| Administradores | `admin.1@farmacom.example` a `admin.3@farmacom.example` | `DEMO_ADMINISTRADOR_PASSWORD` |
-| Dependientes | `caja.1@farmacom.example` a `caja.3@farmacom.example` | `DEMO_DEPENDIENTE_PASSWORD` |
+| Administradores | `admin.1@medinet.example` a `admin.3@medinet.example` | `DEMO_ADMINISTRADOR_PASSWORD` |
+| Dependientes | `caja.1@medinet.example` a `caja.3@medinet.example` | `DEMO_DEPENDIENTE_PASSWORD` |
 
 Los números 1, 2 y 3 corresponden a Salamá, San Jerónimo y Rabinal. Las cuentas
 por sucursal permiten ingresar simultáneamente sin compartir una misma sesión.
@@ -107,7 +107,7 @@ permisos para instalar las extensiones del esquema. No reutilizar la base de la
 aplicación. La prueba deja los datos disponibles para inspección:
 
 ```powershell
-$env:SEED_DEMO_TEST_URL = 'postgresql://usuario:clave@localhost:5432/farmacom_seed_test'
+$env:SEED_DEMO_TEST_URL = 'postgresql://usuario:clave@localhost:5432/medinet_seed_test'
 npm --prefix backend run test:integration -- --runTestsByPath tests/integration/seedDemo.test.js
 npm --prefix backend test -- --runInBand src/database/seedDemo.test.js
 ```

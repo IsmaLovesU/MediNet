@@ -107,7 +107,7 @@ export default function HistorialInventario() {
     cargando,
   });
 
-  useEffect(() => { document.title = 'Historial de inventario · FarmaCom'; }, []);
+  useEffect(() => { document.title = 'Historial de inventario · MediNet'; }, []);
   useEffect(() => { setBorrador(filtrosAplicados); }, [filtrosAplicados]);
 
   const cargar = useCallback(async () => {

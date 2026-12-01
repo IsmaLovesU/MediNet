@@ -32,7 +32,7 @@ export default function Laboratorios() {
   const [errorFormulario, setErrorFormulario] = useState(null);
 
   useEffect(() => {
-    document.title = 'Sedes de laboratorio · FarmaCom';
+    document.title = 'Sedes de laboratorio · MediNet';
   }, []);
 
   const actualizarBusqueda = (valor) => {

@@ -53,7 +53,7 @@ export default function PacientePerfil() {
   }, [cargarPaciente]);
 
   useEffect(() => {
-    document.title = paciente ? `${paciente.nombre_paciente} · FarmaCom` : 'Perfil del paciente · FarmaCom';
+    document.title = paciente ? `${paciente.nombre_paciente} · MediNet` : 'Perfil del paciente · MediNet';
   }, [paciente]);
 
   const {

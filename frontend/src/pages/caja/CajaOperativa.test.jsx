@@ -135,7 +135,7 @@ describe('CajaOperativa', () => {
         id_sesion_caja: 9,
         turno: 'tarde',
         pagos_pos_abiertos: [{
-          external_id: 'farmacom-pos-1',
+          external_id: 'medinet-pos-1',
           referencia_pago: 'pay-123',
           estado: 'incidencia',
           total: '125.50',

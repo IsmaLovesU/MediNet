@@ -68,7 +68,7 @@ export default function UsuarioContrasenaModal({ usuario, esPropia, onClose, onS
     <AccessibleDialog open labelledBy="restablecer-title" describedBy="restablecer-aviso" onClose={cerrar} busy={guardando}>
       <div className={`${styles.dialogContent} ${local.content}`}>
         <header className={styles.dialogHeader}>
-          <div><h2 id="restablecer-title">Restablecer contraseña</h2><p>Actualiza el acceso a FarmaCom.</p></div>
+          <div><h2 id="restablecer-title">Restablecer contraseña</h2><p>Actualiza el acceso a MediNet.</p></div>
           <button type="button" onClick={cerrar} disabled={guardando} className={`${styles.button} ${styles.iconButton}`} aria-label="Cerrar"><X size={17} aria-hidden="true" /></button>
         </header>
         <div className={local.account}><strong>{usuario.nombre_usuario}</strong><span>{usuario.correo_usuario}</span></div>

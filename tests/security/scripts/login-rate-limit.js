@@ -12,7 +12,7 @@ const run = async () => {
     'SECURITY_API_URL debe apuntar al backend local autorizado.',
   );
 
-  const correo = `rate-limit.${Date.now()}@farmacom.test`;
+  const correo = `rate-limit.${Date.now()}@medinet.test`;
 
   for (let attempt = 1; attempt <= 6; attempt += 1) {
     const response = await fetch(`${apiUrl}/auth/login`, {

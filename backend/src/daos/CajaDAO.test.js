@@ -189,8 +189,8 @@ describe('CajaDAO', () => {
 
   it('lista las operaciones POS que bloquean el cierre de la sesión', async () => {
     const pagos = [
-      { external_id: 'farmacom-pos-1', estado: 'incidencia' },
-      { external_id: 'farmacom-pos-2', estado: 'procesando' },
+      { external_id: 'medinet-pos-1', estado: 'incidencia' },
+      { external_id: 'medinet-pos-2', estado: 'procesando' },
     ];
     pool.query.mockResolvedValue({ rows: pagos });
 

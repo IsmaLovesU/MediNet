@@ -96,7 +96,7 @@ describe('VentaDetalleModal', () => {
     await user.click(screen.getByRole('button', { name: 'Ver indicaciones de reembolso' }));
 
     expect(screen.getByRole('dialog', { name: 'Venta con tarjeta' })).toBeInTheDocument();
-    expect(screen.getByRole('alert')).toHaveTextContent(/no se puede anular desde FarmaCom/i);
+    expect(screen.getByRole('alert')).toHaveTextContent(/no se puede anular desde MediNet/i);
     expect(mocks.anularVenta).not.toHaveBeenCalled();
   });
 

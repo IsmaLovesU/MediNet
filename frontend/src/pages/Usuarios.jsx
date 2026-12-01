@@ -78,7 +78,7 @@ export default function Usuarios() {
     ));
 
   useEffect(() => {
-    document.title = 'Usuarios · FarmaCom';
+    document.title = 'Usuarios · MediNet';
   }, []);
 
   const actualizarBusqueda = (valor) => {

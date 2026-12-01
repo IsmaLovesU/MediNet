@@ -108,7 +108,7 @@ const run = async () => {
   assert(noSession.response.status === 401, 'Una solicitud sin sesión no devolvió 401.');
   assert(!noSession.json?.usuario, 'La respuesta 401 expuso información del usuario.');
 
-  const unknownEmail = `inexistente.${Date.now()}@farmacom.test`;
+  const unknownEmail = `inexistente.${Date.now()}@medinet.test`;
   const unknown = await login(unknownEmail, 'clave-ficticia-invalida', 'Usuario inexistente');
   const wrongPassword = await login(adminEmail, `${adminPassword}-incorrecta`, 'Contraseña incorrecta');
   assert(unknown.response.status === 401, 'Un usuario inexistente no devolvió 401.');

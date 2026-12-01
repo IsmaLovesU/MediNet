@@ -211,7 +211,7 @@ describe('PuntoVenta', () => {
     crearPagoPOS.mockReset();
     crearPagoPOS.mockResolvedValue({
       id_pago_pos: 5,
-      external_id: 'farmacom-pos-test',
+      external_id: 'medinet-pos-test',
       estado: 'pendiente',
       total: '17.00',
       moneda: 'GTQ',
@@ -219,7 +219,7 @@ describe('PuntoVenta', () => {
     obtenerEstadoPagoPOS.mockReset();
     obtenerEstadoPagoPOS.mockResolvedValue({
       id_pago_pos: 5,
-      external_id: 'farmacom-pos-test',
+      external_id: 'medinet-pos-test',
       estado: 'pendiente',
       total: '17.00',
     });
@@ -515,7 +515,7 @@ describe('PuntoVenta', () => {
       });
     });
 
-    expect(screen.queryByText('farmacom-pos-test')).not.toBeInTheDocument();
+    expect(screen.queryByText('medinet-pos-test')).not.toBeInTheDocument();
     expect(screen.getByText(/La venta se registrar.*automáticamente/)).toBeInTheDocument();
     expect(crearVenta).not.toHaveBeenCalled();
   });
@@ -541,7 +541,7 @@ describe('PuntoVenta', () => {
 
     resolverPago({
       id_pago_pos: 6,
-      external_id: 'farmacom-pos-test-2',
+      external_id: 'medinet-pos-test-2',
       estado: 'pendiente',
     });
 
@@ -573,7 +573,7 @@ describe('PuntoVenta', () => {
     };
     obtenerEstadoPagoPOS.mockResolvedValue({
       id_pago_pos: 5,
-      external_id: 'farmacom-pos-test',
+      external_id: 'medinet-pos-test',
       estado: 'pagado',
       id_venta: 22,
     });
@@ -587,7 +587,7 @@ describe('PuntoVenta', () => {
     await user.click(screen.getByRole('button', { name: 'Cobrar con tarjeta' }));
 
     await waitFor(() => {
-      expect(obtenerEstadoPagoPOS).toHaveBeenCalledWith('farmacom-pos-test');
+      expect(obtenerEstadoPagoPOS).toHaveBeenCalledWith('medinet-pos-test');
       expect(obtenerVentaPorId).toHaveBeenCalledWith(22);
       expect(vaciarCarrito).toHaveBeenCalled();
       expect(refrescarCatalogo).toHaveBeenCalled();
@@ -600,7 +600,7 @@ describe('PuntoVenta', () => {
   it('permite intentar nuevamente cuando el pago es rechazado', async () => {
     obtenerEstadoPagoPOS.mockResolvedValue({
       id_pago_pos: 5,
-      external_id: 'farmacom-pos-test',
+      external_id: 'medinet-pos-test',
       estado: 'rechazado',
     });
     carritoItems = [{ ...itemNormal, cantidad: 1, precioUnitario: 8.5 }];

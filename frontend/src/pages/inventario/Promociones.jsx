@@ -58,7 +58,7 @@ export default function Promociones() {
   const identidadFormulario = (datos, seleccionado) => JSON.stringify([datos, seleccionado?.id_producto || null]);
   const hayCambios = abierto && !cargandoFormulario && identidadFormulario(formulario, producto) !== base;
 
-  useEffect(() => { document.title = 'Promociones · FarmaCom'; }, []);
+  useEffect(() => { document.title = 'Promociones · MediNet'; }, []);
   useEffect(() => {
     if (!idProducto) { setContexto(null); return; }
     const controller = new AbortController();

@@ -62,7 +62,7 @@ describe('useCaja', () => {
   });
 
   it('restaura la caja seleccionada al volver a montar el módulo', async () => {
-    window.sessionStorage.setItem('farmacom:caja-seleccionada:2', '3');
+    window.sessionStorage.setItem('medinet:caja-seleccionada:2', '3');
     const sesion = { id_sesion_caja: 9, id_caja: 3, estado: 'abierta' };
     obtenerSesionActual.mockResolvedValue(sesion);
 
@@ -76,14 +76,14 @@ describe('useCaja', () => {
   });
 
   it('descarta una caja guardada que ya no está disponible', async () => {
-    window.sessionStorage.setItem('farmacom:caja-seleccionada:2', '99');
+    window.sessionStorage.setItem('medinet:caja-seleccionada:2', '99');
     const { result } = renderHook(() => useCaja(2));
 
     await waitFor(() => expect(result.current.cargandoCajas).toBe(false));
     await waitFor(() => expect(result.current.idCajaSeleccionada).toBeNull());
 
     expect(result.current.cajaSeleccionada).toBeNull();
-    expect(window.sessionStorage.getItem('farmacom:caja-seleccionada:2')).toBeNull();
+    expect(window.sessionStorage.getItem('medinet:caja-seleccionada:2')).toBeNull();
   });
 
   it('interpreta un 404 como una caja sin sesión abierta', async () => {
@@ -269,7 +269,7 @@ describe('useCaja', () => {
 
       expect(result.current.idCajaSeleccionada).toBeNull();
       expect(result.current.sesionActual).toBeNull();
-      expect(window.sessionStorage.getItem('farmacom:caja-seleccionada:2')).toBeNull();
+      expect(window.sessionStorage.getItem('medinet:caja-seleccionada:2')).toBeNull();
     });
 
     it('sigue funcionando si el navegador bloquea el almacenamiento de sesión', async () => {

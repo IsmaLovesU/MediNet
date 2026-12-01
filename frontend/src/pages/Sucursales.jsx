@@ -39,7 +39,7 @@ export default function Sucursales() {
   const [sucursalContactos, setSucursalContactos] = useState(null);
 
   useEffect(() => {
-    document.title = 'Sucursales · FarmaCom';
+    document.title = 'Sucursales · MediNet';
   }, []);
 
   const actualizarBusqueda = (valor) => {

@@ -21,7 +21,7 @@ vi.mock('../hooks/useUsuarios', () => ({
     usuarios: [{
       id_usuario: 1,
       nombre_usuario: 'Juan Pérez',
-      correo_usuario: 'juan@farmacom.com',
+      correo_usuario: 'juan@medinet.com',
       rol: 'dependiente',
       estado_usuario: 'activo',
       id_sucursal: 1,
@@ -141,7 +141,7 @@ describe('pantalla de usuarios', () => {
 
     await user.click(screen.getByRole('button', { name: 'Nuevo usuario' }));
     await user.type(screen.getByPlaceholderText('Ej.: Juan García…'), 'Ana López');
-    await user.type(screen.getByPlaceholderText('Ej.: juan@farmacom.com…'), 'ana@farmacom.com');
+    await user.type(screen.getByPlaceholderText('Ej.: juan@medinet.com…'), 'ana@medinet.com');
     await user.type(screen.getByPlaceholderText('Mínimo 15 caracteres…'), 'nube cobre tren roble');
     await user.selectOptions(screen.getByLabelText('Rol'), 'administrador');
     await user.selectOptions(screen.getByLabelText('Sucursal'), '1');
@@ -149,7 +149,7 @@ describe('pantalla de usuarios', () => {
 
     await waitFor(() => expect(acciones.crear).toHaveBeenCalledWith({
       nombre_usuario: 'Ana López',
-      correo_usuario: 'ana@farmacom.com',
+      correo_usuario: 'ana@medinet.com',
       contrasena: 'nube cobre tren roble',
       rol: 'administrador',
       id_sucursal: 1,
@@ -178,7 +178,7 @@ describe('pantalla de usuarios', () => {
 
     await user.click(screen.getByRole('button', { name: 'Nuevo usuario' }));
     await user.type(screen.getByPlaceholderText('Ej.: Juan García…'), 'Labo User');
-    await user.type(screen.getByPlaceholderText('Ej.: juan@farmacom.com…'), 'labo@farmacom.com');
+    await user.type(screen.getByPlaceholderText('Ej.: juan@medinet.com…'), 'labo@medinet.com');
     await user.type(screen.getByPlaceholderText('Mínimo 15 caracteres…'), 'nube cobre tren roble');
     await user.selectOptions(screen.getByLabelText('Rol'), 'laboratorista');
     await user.selectOptions(screen.getByLabelText('Sucursal'), '1');
@@ -197,7 +197,7 @@ describe('pantalla de usuarios', () => {
 
     await user.click(screen.getByRole('button', { name: 'Nuevo usuario' }));
     await user.type(screen.getByPlaceholderText('Ej.: Juan García…'), 'Ana López');
-    await user.type(screen.getByPlaceholderText('Ej.: juan@farmacom.com…'), 'ana@farmacom');
+    await user.type(screen.getByPlaceholderText('Ej.: juan@medinet.com…'), 'ana@medinet');
     await user.type(screen.getByPlaceholderText('Mínimo 15 caracteres…'), 'nube cobre tren roble');
     await user.selectOptions(screen.getByLabelText('Rol'), 'administrador');
     await user.selectOptions(screen.getByLabelText('Sucursal'), '1');
@@ -213,7 +213,7 @@ describe('pantalla de usuarios', () => {
 
     await user.click(screen.getByRole('button', { name: 'Nuevo usuario' }));
     await user.type(screen.getByPlaceholderText('Ej.: Juan García…'), 'Ana López');
-    await user.type(screen.getByPlaceholderText('Ej.: juan@farmacom.com…'), 'ana@farmacom.com');
+    await user.type(screen.getByPlaceholderText('Ej.: juan@medinet.com…'), 'ana@medinet.com');
     await user.type(screen.getByPlaceholderText('Mínimo 15 caracteres…'), '123');
     await user.selectOptions(screen.getByLabelText('Rol'), 'administrador');
     await user.selectOptions(screen.getByLabelText('Sucursal'), '1');
@@ -235,7 +235,7 @@ describe('pantalla de usuarios', () => {
 
     await waitFor(() => expect(acciones.actualizar).toHaveBeenCalledWith(1, {
       nombre_usuario: 'Juan Pérez',
-      correo_usuario: 'juan@farmacom.com',
+      correo_usuario: 'juan@medinet.com',
       rol: 'dependiente',
       id_sucursal: 1,
       id_laboratorio: null,

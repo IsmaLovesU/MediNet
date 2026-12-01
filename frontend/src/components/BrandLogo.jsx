@@ -10,7 +10,7 @@ export default function BrandLogo({ compact = false, subtitle = 'Gestion farmace
 
       <div className={compact ? '' : centered ? 'text-center' : 'text-left'}>
         <p translate="no" className="font-headline text-2xl font-extrabold tracking-tight text-primary">
-          FarmaCom
+          MediNet
         </p>
         {!compact && (
           <p className="text-xs font-medium tracking-[0.16em] text-primary/55 uppercase">

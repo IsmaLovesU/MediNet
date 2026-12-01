@@ -28,7 +28,7 @@ const construirMensaje = (envio, pdf) => {
   const estado = d.estado === 'provisional' ? 'Resumen provisional de ventas' : 'Resumen de ventas';
   return {
     destinatario: envio.destinatario,
-    asunto: `FarmaCom · ${estado} · ${d.fecha}`,
+    asunto: `MediNet · ${estado} · ${d.fecha}`,
     texto: [estado, `Fecha: ${d.fecha}`, `Corte: ${corte}, hora de Guatemala`,
       `Total vendido: ${moneda(r.ingresos)}`, `Ventas completadas: ${r.ventas}`,
       `Utilidad bruta: ${moneda(r.utilidad_bruta)}`, `Cajas pendientes de cierre: ${r.sesiones_abiertas}`,
@@ -40,7 +40,7 @@ const construirMensaje = (envio, pdf) => {
       'Si el sistema estuvo fuera de servicio, el corte corresponde al momento de generar este reporte.'] : []),
       'Se adjunta el reporte completo en PDF.'].join('\n'),
     adjuntos: [{ filename: `resumen-ventas-${d.fecha}.pdf`, content: pdf, contentType: 'application/pdf' }],
-    messageId: `<resumen-diario-${envio.id_envio}@farmacom.local>`,
+    messageId: `<resumen-diario-${envio.id_envio}@medinet.local>`,
   };
 };
 const procesarUno = async () => {

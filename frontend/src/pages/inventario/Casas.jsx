@@ -40,7 +40,7 @@ export default function Casas() {
   const hayCambios = formulario.nombre !== formularioBase.nombre;
 
   useEffect(() => {
-    document.title = 'Casas farmacéuticas · FarmaCom';
+    document.title = 'Casas farmacéuticas · MediNet';
   }, []);
 
   const actualizarParametro = (nombre, valor, valorInicial = '') => {

@@ -8,8 +8,8 @@ inventarioSucursal:
       parámetros de listado se aplican únicamente en modo paginado. El resumen global
       se obtiene por separado en /inventario/resumen. Orden por prioridad de alertas,
       nombre_comercial e id_producto. Las páginas mayores al máximo regresan a la última.
-    x-farmacom-roles: [dueno, administrador, dependiente]
-    x-farmacom-scope: sucursal
+    x-medinet-roles: [dueno, administrador, dependiente]
+    x-medinet-scope: sucursal
     parameters:
       - { $ref: '../components/parameters.yaml#/IdSucursal' }
       - in: query
@@ -66,8 +66,8 @@ resumenInventario:
   get:
     tags: [Inventario]
     operationId: obtenerResumenInventarioSucursal
-    x-farmacom-roles: [dueno, administrador, dependiente]
-    x-farmacom-scope: sucursal
+    x-medinet-roles: [dueno, administrador, dependiente]
+    x-medinet-scope: sucursal
     parameters:
       - { $ref: '../components/parameters.yaml#/IdSucursal' }
     responses:
@@ -79,7 +79,7 @@ alertas:
   get:
     tags: [Inventario]
     operationId: obtenerAlertasLotes
-    x-farmacom-roles: [dueno, administrador]
+    x-medinet-roles: [dueno, administrador]
     responses:
       '200': { $ref: '../components/responses.yaml#/RespuestaExitosa' }
       '401': { $ref: '../components/responses.yaml#/NoAutenticado' }
@@ -88,7 +88,7 @@ lotePorId:
   get:
     tags: [Inventario]
     operationId: obtenerLotePorId
-    x-farmacom-roles: [dueno, administrador, dependiente]
+    x-medinet-roles: [dueno, administrador, dependiente]
     parameters:
       - { $ref: '../components/parameters.yaml#/Id' }
     responses:
@@ -100,8 +100,8 @@ lotesPorSucursal:
   get:
     tags: [Inventario]
     operationId: obtenerLotesPorSucursal
-    x-farmacom-roles: [dueno, administrador, dependiente]
-    x-farmacom-scope: sucursal
+    x-medinet-roles: [dueno, administrador, dependiente]
+    x-medinet-scope: sucursal
     parameters:
       - { $ref: '../components/parameters.yaml#/IdSucursal' }
     responses:
@@ -112,7 +112,7 @@ lotesPorProducto:
   get:
     tags: [Inventario]
     operationId: obtenerLotesPorProducto
-    x-farmacom-roles: [dueno, administrador, dependiente]
+    x-medinet-roles: [dueno, administrador, dependiente]
     parameters:
       - { $ref: '../components/parameters.yaml#/IdProducto' }
     responses:
@@ -123,8 +123,8 @@ alertasPorSucursal:
   get:
     tags: [Inventario]
     operationId: obtenerAlertasLotesPorSucursal
-    x-farmacom-roles: [dueno, administrador]
-    x-farmacom-scope: sucursal
+    x-medinet-roles: [dueno, administrador]
+    x-medinet-scope: sucursal
     parameters:
       - { $ref: '../components/parameters.yaml#/IdSucursal' }
     responses:

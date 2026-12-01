@@ -83,7 +83,7 @@ export default function UsuarioFormModal({
                 value={formulario.correo_usuario}
                 onChange={onChange}
                 className={styles.input}
-                placeholder="Ej.: juan@farmacom.com…"
+                placeholder="Ej.: juan@medinet.com…"
               />
             </div>
           </div>
