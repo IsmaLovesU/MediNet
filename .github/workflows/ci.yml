@@ -1,0 +1,168 @@
+name: Integración continua
+
+on:
+  push:
+    branches: [develop]
+  pull_request:
+    branches: [develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend-unit:
+    name: Backend - pruebas y cobertura
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Obtener el repositorio
+        uses: actions/checkout@v7
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Ejecutar pruebas con cobertura
+        run: npm run test:coverage -- --runInBand
+
+      - name: Guardar cobertura del backend
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: cobertura-backend-${{ github.run_attempt }}
+          path: backend/coverage/
+          if-no-files-found: warn
+          retention-days: 14
+
+  frontend-unit-build:
+    name: Frontend - pruebas, cobertura y build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Obtener el repositorio
+        uses: actions/checkout@v7
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Ejecutar pruebas con cobertura
+        run: npm run test:coverage
+
+      - name: Compilar el frontend
+        run: npm run build
+
+      - name: Guardar cobertura del frontend
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: cobertura-frontend-${{ github.run_attempt }}
+          path: frontend/coverage/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Guardar build del frontend
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-frontend-${{ github.run_attempt }}
+          path: frontend/dist/
+          if-no-files-found: warn
+          retention-days: 7
+
+  backend-integration:
+    name: Backend - integración y regresión con PostgreSQL
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      POSTGRES_DB: farmacom_integration
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: contrasena-ficticia-integracion
+      JWT_SECRET: secreto-ficticio-exclusivo-para-integracion
+      JWT_EXPIRES_IN: 1h
+
+    steps:
+      - name: Obtener el repositorio
+        uses: actions/checkout@v7
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Preparar PostgreSQL 16 desechable
+        run: |
+          sudo systemctl start postgresql.service
+          sudo -u postgres psql --set=ON_ERROR_STOP=1 --command="ALTER USER postgres WITH PASSWORD 'contrasena-ficticia-integracion';"
+          sudo -u postgres createdb farmacom_integration
+          pg_isready --host=127.0.0.1 --port=5432 --username=postgres
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Ejecutar pruebas de integración y regresión
+        run: |
+          mkdir -p reports
+          npm run test:integration -- --json --outputFile=reports/integration.json
+
+      - name: Guardar resultados de integración y regresión
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: resultados-integracion-${{ github.run_attempt }}
+          path: backend/reports/integration.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  ci-required:
+    name: CI requerido
+    if: ${{ always() }}
+    needs: [backend-unit, frontend-unit-build, backend-integration]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Comprobar resultados obligatorios
+        env:
+          BACKEND_RESULT: ${{ needs.backend-unit.result }}
+          FRONTEND_RESULT: ${{ needs.frontend-unit-build.result }}
+          INTEGRATION_RESULT: ${{ needs.backend-integration.result }}
+        run: |
+          if [ "$BACKEND_RESULT" != "success" ] || [ "$FRONTEND_RESULT" != "success" ] || [ "$INTEGRATION_RESULT" != "success" ]; then
+            echo "Uno o más controles obligatorios no finalizaron correctamente."
+            exit 1
+          fi
+
+          echo "Todos los controles obligatorios finalizaron correctamente."

@@ -1,0 +1,43 @@
+{
+    "name": "farmacias-backend",
+    "version": "1.0.0",
+    "engines": {
+        "node": ">=24 <25"
+    },
+    "main": "src/server.js",
+    "scripts": {
+        "start": "node src/server.js",
+        "test": "jest",
+        "test:watch": "jest --watch",
+        "test:coverage": "jest --coverage",
+        "test:integration": "jest --config jest.integration.config.js --runInBand",
+        "db:migrate": "node src/database/migrate.js",
+        "db:seed:demo": "node src/database/seedDemo.js"
+    },
+    "dependencies": {
+        "bcrypt": "^6.0.0",
+        "cookie-parser": "^1.4.7",
+        "cors": "^2.8.6",
+        "dotenv": "^16.3.1",
+        "express": "4.22.3",
+        "express-rate-limit": "^8.7.3",
+        "express-validator": "7.3.2",
+        "helmet": "^8.3.0",
+        "jsonwebtoken": "^9.0.2",
+        "multer": "^2.5.0",
+        "node-cron": "^4.6.0",
+        "nodemailer": "^10.3.1",
+        "pdf-lib": "^1.17.1",
+        "pg": "^8.11.3",
+        "qrcode": "^1.5.4"
+    },
+    "overrides": {
+        "path-to-regexp": "0.1.13",
+        "proxy-addr": "2.0.8",
+        "qs": "6.17.1"
+    },
+    "devDependencies": {
+        "jest": "^30.4.2",
+        "supertest": "^7.2.2"
+    }
+}

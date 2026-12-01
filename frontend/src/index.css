@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;450;500;550;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: var(--font-sans);
+
+  --color-primary: #005147;
+  --color-primary-container: #006b5f;
+  --color-secondary: #4a635f;
+  --color-background: #f9f9f9;
+  --color-surface: #f9f9f9;
+  --color-surface-container-low: #f3f4f3;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-high: #e7e8e8;
+  --color-surface-container-highest: #e2e3e2;
+  --color-on-surface: #1a1c1c;
+  --color-on-surface-variant: #3e4946;
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+}
+
+:root {
+  --ui-ink: #202b28;
+  --ui-muted: #5c6863;
+  --ui-line: #e7ece9;
+  --ui-control: #b8c4be;
+  --ui-accent: #005147;
+  --ui-soft: #edf4f0;
+  --ui-danger: #b42332;
+  --ui-danger-bg: #ffefed;
+  /* Texto de ayuda dentro de los campos: visible pero claramente distinto del texto escrito. */
+  --ui-placeholder: color-mix(in srgb, var(--ui-ink) 46%, transparent);
+  /* Rojo de “Cerrar sesión”: se reutiliza para el asterisco de campos obligatorios. */
+  --ui-required: #9C0000;
+
+  /* Alias temporales para los módulos existentes. */
+  --management-ink: var(--ui-ink);
+  --management-muted: var(--ui-muted);
+  --management-line: var(--ui-line);
+  --management-control: var(--ui-control);
+  --management-accent: var(--ui-accent);
+  --management-soft: var(--ui-soft);
+  --management-danger: var(--ui-danger);
+  --management-danger-bg: var(--ui-danger-bg);
+  --report-ink: var(--ui-ink);
+  --report-muted: var(--ui-muted);
+  --report-line: var(--ui-line);
+  --report-control: var(--ui-control);
+  --report-accent: var(--ui-accent);
+  --report-soft: var(--ui-soft);
+  --report-danger: var(--ui-danger);
+}
+
+/* Marca visual de campo obligatorio (rojo de “Cerrar sesión”). Se añade a la <label> del campo;
+   el control debe llevar también required o aria-required="true" para lectores de pantalla. */
+.campo-requerido::after {
+  content: " *";
+  content: " *" / "";
+  color: var(--ui-required);
+  font-weight: 600;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ui-placeholder);
+  opacity: 1;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-surface font-sans antialiased;
+  }
+
+  a[href],
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [role="button"][aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
+@layer components {
+  .clinical-glass {
+    @apply bg-white/70 backdrop-blur-md;
+  }
+
+  .medical-pattern {
+    background-image: radial-gradient(circle at 2px 2px, #005147 1px, transparent 0);
+    background-size: 24px 24px;
+    opacity: 0.02;
+  }
+}
