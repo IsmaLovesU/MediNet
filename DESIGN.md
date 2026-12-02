@@ -34,7 +34,7 @@ Un marco verde grisáceo contiene la navegación; el trabajo se realiza sobre un
 | Datos secundarios | Principalmente 12 px |
 | Cifras comparables | Numerales tabulares y alineación derecha |
 
-La marca en la sidebar muestra únicamente «MediNet» y «Farmacia San Gabriel». Se descartó el símbolo de la F en esta iteración. No agregar otro logo sin discutirlo con el equipo.
+La marca en la sidebar muestra únicamente «MediNet». Se descartó el símbolo de la F en esta iteración. No agregar otro logo sin discutirlo con el equipo.
 
 Public Sans es la alternativa actualmente aplicada para compararla con IBM Plex Sans y Source Sans 3, probadas en las iteraciones anteriores. Se mantienen tamaños, pesos y colores para evaluar la familia sin mezclar otros cambios. Inter se descartó por preferencia del equipo. Public Sans también reemplaza a Manrope en la marca y los encabezados para unificar la tipografía; su jerarquía se distingue por tamaño y peso. No hay una elección definitiva; validar lectura de tildes, cifras y nombres largos antes de extender los ajustes de escala. La familia de interfaz se define en `--font-sans` y la de marca y encabezados en `--font-headline`; los estilos locales deben referenciar esas variables.
 

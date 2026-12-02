@@ -37,15 +37,6 @@
   color: #fff;
 }
 
-.eyebrow {
-  margin-bottom: 10px;
-  color: #c5ded7;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
 .brandPanel h1 {
   font-family: var(--font-headline);
   font-size: clamp(38px, 5vw, 54px);

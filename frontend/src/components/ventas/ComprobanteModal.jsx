@@ -73,7 +73,6 @@ export default function ComprobanteModal({ isOpen, venta, onClose }) {
       <div className="pos-receipt-body">
         <div className="pos-receipt-brand">
           <strong translate="no">MediNet</strong>
-          <span>Farmacia San Gabriel</span>
           <p>{venta?.nombre_sucursal}</p>
         </div>
 
