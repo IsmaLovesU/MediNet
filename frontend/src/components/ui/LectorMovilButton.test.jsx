@@ -11,7 +11,7 @@ function render(ui) {
 import { acusarLectura, crearVinculacion, pulsoVinculacion, confirmarVinculacion, revocarVinculacion } from '../../api/lectorMovil';
 
 vi.mock('../../api/lectorMovil', () => ({ crearVinculacion: vi.fn(), pulsoVinculacion: vi.fn(), confirmarVinculacion: vi.fn(), revocarVinculacion: vi.fn(), acusarLectura: vi.fn() }));
-const sesion = { id: 'sesion-1', enlace: 'https://farmacom.example/lector-movil#clave=prueba', qr: 'data:image/png;base64,prueba', vence: Date.now() + 120000, limiteJornada: Date.now() + 8 * 3600000, inactividadMinutos: 15, conectado: false, confirmado: false, verificacion: '123456' };
+const sesion = { id: 'sesion-1', enlace: 'https://medinet.example/lector-movil#clave=prueba', qr: 'data:image/png;base64,prueba', vence: Date.now() + 120000, limiteJornada: Date.now() + 8 * 3600000, inactividadMinutos: 15, conectado: false, confirmado: false, verificacion: '123456' };
 
 describe('LectorMovilButton', () => {
   beforeEach(() => {

@@ -10,7 +10,7 @@ INSERT INTO usuario (id_sucursal, nombre_usuario, correo_usuario, contrasena_has
 SELECT
     s.id_sucursal,
     'Sistema (vencimiento automatico)',
-    'sistema.laboratorio@farmacom.local',
+    'sistema.laboratorio@medinet.local',
     crypt(gen_random_uuid()::text, gen_salt('bf')),
     'administrador',
     'inactivo'
@@ -19,7 +19,7 @@ WHERE s.nombre_sucursal = 'Sucursal Central'
   AND NOT EXISTS (
       SELECT 1
       FROM usuario u
-      WHERE u.correo_usuario = 'sistema.laboratorio@farmacom.local'
+      WHERE u.correo_usuario = 'sistema.laboratorio@medinet.local'
   );
 
 COMMIT;

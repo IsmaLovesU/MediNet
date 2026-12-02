@@ -17,4 +17,4 @@ services:
       SMTP_REQUIRE_TLS: "false"
       SMTP_USER: ""
       SMTP_PASSWORD: ""
-      CORREO_REMITENTE: "FarmaCom <reportes@farmacom.test>"
+      CORREO_REMITENTE: "MediNet <reportes@medinet.test>"

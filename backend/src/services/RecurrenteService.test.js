@@ -37,7 +37,7 @@ describe('RecurrenteService', () => {
     const resultado = await RecurrenteService.crearComandoTerminal({
       terminalId: 'trm_test_123',
       totalCentavos: 2500,
-      externalId: 'farmacom-pos-test',
+      externalId: 'medinet-pos-test',
     });
 
     expect(global.fetch).toHaveBeenCalledWith(
@@ -55,7 +55,7 @@ describe('RecurrenteService', () => {
       terminal_id: 'trm_test_123',
       amount_in_cents: 2500,
       currency: 'GTQ',
-      external_id: 'farmacom-pos-test',
+      external_id: 'medinet-pos-test',
     });
     expect(resultado.id).toBe('tsc_test_123');
   });
@@ -65,7 +65,7 @@ describe('RecurrenteService', () => {
       RecurrenteService.crearComandoTerminal({
         terminalId: 'trm_test_123',
         totalCentavos: 499,
-        externalId: 'farmacom-pos-test',
+        externalId: 'medinet-pos-test',
       }),
     ).rejects.toMatchObject({
       status: 400,
@@ -122,7 +122,7 @@ describe('RecurrenteService', () => {
     await expect(RecurrenteService.crearComandoTerminal({
       terminalId: 'trm_test_123',
       totalCentavos: 2500,
-      externalId: 'farmacom-pos-test',
+      externalId: 'medinet-pos-test',
     })).rejects.toMatchObject({
       status: 422,
       resultadoIncierto: false,
@@ -139,7 +139,7 @@ describe('RecurrenteService', () => {
     await expect(RecurrenteService.crearComandoTerminal({
       terminalId: 'trm_test_123',
       totalCentavos: 2500,
-      externalId: 'farmacom-pos-test',
+      externalId: 'medinet-pos-test',
     })).rejects.toMatchObject({
       status: 503,
       resultadoIncierto: true,
@@ -160,7 +160,7 @@ describe('RecurrenteService', () => {
     const verificacion = expect(RecurrenteService.crearComandoTerminal({
       terminalId: 'trm_test_123',
       totalCentavos: 2500,
-      externalId: 'farmacom-pos-test',
+      externalId: 'medinet-pos-test',
     })).rejects.toMatchObject({
       status: 504,
       resultadoIncierto: true,
@@ -204,7 +204,7 @@ describe('RecurrenteService', () => {
         currency: 'GTQ',
         checkout: {
           id: 'ch_test_123',
-          metadata: { external_id: 'farmacom-pos-test' },
+          metadata: { external_id: 'medinet-pos-test' },
         },
         payment: { id: 'pa_test_123' },
         payment_method: { card: { last4: '4242' } },
@@ -213,7 +213,7 @@ describe('RecurrenteService', () => {
       idEvento: 'pi_test_123',
       eventType: 'payment_intent.succeeded',
       estado: 'succeeded',
-      externalId: 'farmacom-pos-test',
+      externalId: 'medinet-pos-test',
       referenciaPago: 'pi_test_123',
       amountInCents: 2500,
       currency: 'GTQ',

@@ -17,7 +17,7 @@ const TEMAS = [
   { id: 'laboratorio', grupo: 'tareas', roles: laboratorio, title: 'Gestionar un expediente de laboratorio', pasos: ['En Laboratorio, busca al paciente y abre su expediente.', 'Verifica la identidad del paciente y el laboratorio asignado.', 'Registra la visita o los resultados en el expediente correspondiente.'], destino: '/laboratorio/pacientes', enlace: 'Buscar un paciente' },
   { id: 'producto-no-aparece', grupo: 'problemas', roles: farmacia, title: 'No encuentro un producto para vender', pasos: ['Comprueba la sucursal y busca por nombre o código.', 'Consulta sus existencias y lotes en Inventario. Revisa si hay stock disponible y si los lotes están vencidos.', 'Si los datos no coinciden con las existencias físicas, pide al administrador que revise el producto y sus lotes.'], destino: '/inventario', enlace: 'Consultar existencias' },
   { id: 'sin-turno', grupo: 'problemas', roles: farmacia, title: 'No puedo cobrar una venta', pasos: ['Comprueba que seleccionaste la caja correcta y que tiene un turno abierto.', 'Revisa los avisos de Punto de venta y las cantidades disponibles en cada lote.', 'Si el problema continúa, indica al administrador el mensaje exacto, la caja y la sucursal.'], destino: '/caja', enlace: 'Comprobar el turno' },
-  { id: 'anular-venta', grupo: 'problemas', roles: gestion, title: 'Anular una venta', pasos: ['En Historial de ventas, abre el detalle de la venta.', 'Revisa su método de pago y el estado de la sesión de caja. Para anular una venta admitida, indica el motivo y confirma la anulación completa.'], nota: 'Las ventas con tarjeta se gestionan como reembolso en Recurrente. FarmaCom no modifica su caja ni sus existencias. No se permiten devoluciones parciales.', destino: '/ventas/historial', enlace: 'Ir al Historial de ventas' },
+  { id: 'anular-venta', grupo: 'problemas', roles: gestion, title: 'Anular una venta', pasos: ['En Historial de ventas, abre el detalle de la venta.', 'Revisa su método de pago y el estado de la sesión de caja. Para anular una venta admitida, indica el motivo y confirma la anulación completa.'], nota: 'Las ventas con tarjeta se gestionan como reembolso en Recurrente. MediNet no modifica su caja ni sus existencias. No se permiten devoluciones parciales.', destino: '/ventas/historial', enlace: 'Ir al Historial de ventas' },
   { id: 'corregir-venta', grupo: 'problemas', roles: ['dependiente'], title: 'Necesito corregir una venta cobrada', pasos: ['Anota la referencia de la venta, la caja y el motivo de la corrección.', 'Solicita al administrador que revise la venta. El historial de ventas está disponible para el dueño y el administrador.'], nota: 'No registres otra venta para compensarla sin que se haya revisado el caso.' },
   { id: 'acceso', grupo: 'problemas', roles: todos, title: 'No puedo iniciar sesión', pasos: ['Verifica el correo y permite que el gestor de contraseñas complete la clave.', 'Si la cuenta está inactiva o no puedes recuperar el acceso, solicita ayuda al dueño.', 'Después de cambiar la contraseña, inicia sesión nuevamente.'] },
 ];
@@ -33,7 +33,7 @@ export default function Support() {
     const palabras = normalizar(consulta.trim()).split(/\s+/).filter(Boolean);
     return TEMAS.filter(tema => tema.roles.includes(usuario?.rol) && palabras.every(palabra => normalizar([tema.title, ...tema.pasos, tema.nota || ''].join(' ')).includes(palabra)));
   }, [consulta, usuario?.rol]);
-  useEffect(() => { document.title = 'Ayuda · FarmaCom'; }, []);
+  useEffect(() => { document.title = 'Ayuda · MediNet'; }, []);
   const actualizar = (clave, valor, replace = false) => setParams(actuales => {
     const siguientes = new URLSearchParams(actuales);
     if (valor) siguientes.set(clave, valor); else siguientes.delete(clave);
@@ -43,7 +43,7 @@ export default function Support() {
   return <section className={styles.page} aria-labelledby="ayuda-title">
     <header className={styles.heading}>
       <h1 id="ayuda-title">Ayuda</h1>
-      <p>Pasos para trabajar en FarmaCom y resolver dudas de tu cuenta.</p>
+      <p>Pasos para trabajar en MediNet y resolver dudas de tu cuenta.</p>
     </header>
     <div className={styles.searchArea}>
       <label htmlFor="buscar-ayuda">Buscar en la ayuda</label>
@@ -75,6 +75,6 @@ export default function Support() {
         </details>)}
       </section>;
     })}</div> : <div className={styles.empty}><h2>No encontramos ese tema.</h2><p>Prueba con “caja”, “venta” o “contraseña”, o limpia la búsqueda para ver las guías disponibles.</p></div>}
-    <footer className={styles.footer}><h2>Si necesitas más ayuda</h2><p>Consulta con {usuario?.rol === 'dueno' ? 'la persona responsable del soporte de FarmaCom' : 'el administrador o el dueño'}. Indica qué intentabas hacer, el mensaje que apareció y la sucursal. Evita compartir contraseñas o datos de pacientes.</p></footer>
+    <footer className={styles.footer}><h2>Si necesitas más ayuda</h2><p>Consulta con {usuario?.rol === 'dueno' ? 'la persona responsable del soporte de MediNet' : 'el administrador o el dueño'}. Indica qué intentabas hacer, el mensaje que apareció y la sucursal. Evita compartir contraseñas o datos de pacientes.</p></footer>
   </section>;
 }

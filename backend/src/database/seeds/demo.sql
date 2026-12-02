@@ -20,9 +20,9 @@ BEGIN
     END IF;
     CREATE TEMP TABLE demo_sucursal (n INT, ciudad TEXT, nombre TEXT, direccion TEXT, tickets INT) ON COMMIT DROP;
     INSERT INTO demo_sucursal VALUES
-      (1, 'Salamá', 'FarmaCom Salamá', 'Barrio El Centro, Salamá, Baja Verapaz', 18),
-      (2, 'San Jerónimo', 'FarmaCom San Jerónimo', 'Barrio El Centro, San Jerónimo, Baja Verapaz', 12),
-      (3, 'Rabinal', 'FarmaCom Rabinal', 'Zona 1, Rabinal, Baja Verapaz', 9);
+      (1, 'Salamá', 'MediNet Salamá', 'Barrio El Centro, Salamá, Baja Verapaz', 18),
+      (2, 'San Jerónimo', 'MediNet San Jerónimo', 'Barrio El Centro, San Jerónimo, Baja Verapaz', 12),
+      (3, 'Rabinal', 'MediNet Rabinal', 'Zona 1, Rabinal, Baja Verapaz', 9);
     INSERT INTO ciudad (nombre_ciudad) SELECT ciudad FROM demo_sucursal ON CONFLICT DO NOTHING;
     INSERT INTO sucursal (id_ciudad,nombre_sucursal,direccion)
       SELECT c.id_ciudad,d.nombre,d.direccion FROM demo_sucursal d JOIN ciudad c ON c.nombre_ciudad=d.ciudad;
@@ -30,22 +30,22 @@ BEGIN
     UPDATE demo_sucursal d SET id=s.id_sucursal FROM sucursal s WHERE s.nombre_sucursal=d.nombre;
     INSERT INTO caja (id_sucursal,nombre) SELECT id,'Caja principal' FROM demo_sucursal;
     INSERT INTO telefono_sucursal (id_sucursal,numero) SELECT id,'7940'||lpad(n::text,4,'0') FROM demo_sucursal;
-    INSERT INTO correo_sucursal (id_sucursal,correo) SELECT id,'sucursal'||n||'@farmacom.example' FROM demo_sucursal;
+    INSERT INTO correo_sucursal (id_sucursal,correo) SELECT id,'sucursal'||n||'@medinet.example' FROM demo_sucursal;
     INSERT INTO laboratorio (id_ciudad,nombre_laboratorio,direccion)
       SELECT id_ciudad,'Laboratorio Salamá','Barrio El Centro, Salamá, Baja Verapaz' FROM ciudad WHERE nombre_ciudad='Salamá';
     INSERT INTO usuario (id_sucursal,nombre_usuario,correo_usuario,contrasena_hash,rol)
-      SELECT id,'María Fernanda López','dueno@farma.com',current_setting('farmacom.seed.dueno_hash'),'dueno' FROM demo_sucursal WHERE n=1;
+      SELECT id,'María Fernanda López','dueno@farma.com',current_setting('medinet.seed.dueno_hash'),'dueno' FROM demo_sucursal WHERE n=1;
     INSERT INTO usuario (id_sucursal,id_laboratorio,nombre_usuario,correo_usuario,contrasena_hash,rol)
-      SELECT d.id,l.id_laboratorio,'Ana Lucía Pérez','laboratorista@farma.com',current_setting('farmacom.seed.laboratorista_hash'),'laboratorista'
+      SELECT d.id,l.id_laboratorio,'Ana Lucía Pérez','laboratorista@farma.com',current_setting('medinet.seed.laboratorista_hash'),'laboratorista'
       FROM demo_sucursal d CROSS JOIN laboratorio l WHERE d.n=1;
     INSERT INTO usuario (id_sucursal,nombre_usuario,correo_usuario,contrasena_hash,rol)
       SELECT id,(ARRAY['Carlos Méndez','Rosa Chén','José García'])[n],
-      'admin.'||n||'@farmacom.example',current_setting('farmacom.seed.administrador_hash'),'administrador' FROM demo_sucursal;
+      'admin.'||n||'@medinet.example',current_setting('medinet.seed.administrador_hash'),'administrador' FROM demo_sucursal;
     INSERT INTO usuario (id_sucursal,nombre_usuario,correo_usuario,contrasena_hash,rol)
       SELECT id,(ARRAY['Elena Ramírez','Luis Caal','Marta López'])[n],
-      'caja.'||n||'@farmacom.example',current_setting('farmacom.seed.dependiente_hash'),'dependiente' FROM demo_sucursal;
+      'caja.'||n||'@medinet.example',current_setting('medinet.seed.dependiente_hash'),'dependiente' FROM demo_sucursal;
     INSERT INTO usuario (id_sucursal,nombre_usuario,correo_usuario,contrasena_hash,rol,estado_usuario)
-      SELECT id,'Sistema (vencimiento automático)','sistema.laboratorio@farmacom.local',
+      SELECT id,'Sistema (vencimiento automático)','sistema.laboratorio@medinet.local',
       crypt(gen_random_uuid()::text,gen_salt('bf')),'administrador','inactivo' FROM demo_sucursal WHERE n=1;
 
     -- Casas, distribuidores y precios ilustrativos; no son cotizaciones comerciales.

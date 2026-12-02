@@ -12,7 +12,7 @@ const AuthService = require('./AuthService');
 const usuarioActivo = {
   id_usuario: 1,
   nombre_usuario: 'jperez',
-  correo_usuario: 'jperez@farmacom.com',
+  correo_usuario: 'jperez@medinet.com',
   contrasena_hash: 'hash-guardado',
   estado_usuario: 'activo',
   rol: 'vendedor',
@@ -31,7 +31,7 @@ describe('AuthService', () => {
       bcrypt.compare.mockResolvedValue(true);
       jwt.sign.mockReturnValue('token-firmado');
 
-      const resultado = await AuthService.login('jperez@farmacom.com', 'clave123');
+      const resultado = await AuthService.login('jperez@medinet.com', 'clave123');
 
       expect(bcrypt.compare).toHaveBeenCalledWith('clave123', 'hash-guardado');
       expect(jwt.sign).toHaveBeenCalledWith(
@@ -44,7 +44,7 @@ describe('AuthService', () => {
         usuario: {
           id_usuario: 1,
           nombre_usuario: 'jperez',
-          correo_usuario: 'jperez@farmacom.com',
+          correo_usuario: 'jperez@medinet.com',
           rol: 'vendedor',
           id_sucursal: 2,
         },
@@ -55,7 +55,7 @@ describe('AuthService', () => {
       UsuarioDAO.obtenerPorCorreo.mockResolvedValue(null);
       bcrypt.compare.mockResolvedValue(false);
 
-      await expect(AuthService.login('no-existe@farmacom.com', 'clave')).rejects.toMatchObject({
+      await expect(AuthService.login('no-existe@medinet.com', 'clave')).rejects.toMatchObject({
         message: 'Credenciales inválidas',
         status: 401,
       });
@@ -70,7 +70,7 @@ describe('AuthService', () => {
       bcrypt.compare.mockResolvedValue(false);
 
       await expect(
-        AuthService.login('jperez@farmacom.com', 'clave-incorrecta'),
+        AuthService.login('jperez@medinet.com', 'clave-incorrecta'),
       ).rejects.toMatchObject({
         message: 'Credenciales inválidas',
         status: 401,
@@ -82,7 +82,7 @@ describe('AuthService', () => {
       UsuarioDAO.obtenerPorCorreo.mockResolvedValue({ ...usuarioActivo, estado_usuario: 'inactivo' });
       bcrypt.compare.mockResolvedValue(true);
 
-      await expect(AuthService.login('jperez@farmacom.com', 'clave123')).rejects.toMatchObject({
+      await expect(AuthService.login('jperez@medinet.com', 'clave123')).rejects.toMatchObject({
         message: 'Credenciales inválidas',
         status: 401,
       });

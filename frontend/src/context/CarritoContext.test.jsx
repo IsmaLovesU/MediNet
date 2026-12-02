@@ -472,7 +472,7 @@ describe('CarritoContext', () => {
 
     expect(otroUsuario.result.current.items).toEqual([]);
     expect(otraSucursal.result.current.items).toEqual([]);
-    expect(window.localStorage.getItem('farmacom:carritos:v1:7:2')).toContain('producto-1');
+    expect(window.localStorage.getItem('medinet:carritos:v1:7:2')).toContain('producto-1');
   });
 
   it('reinicia productos y cliente al completar la venta', () => {

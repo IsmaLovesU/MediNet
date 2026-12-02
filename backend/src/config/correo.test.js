@@ -2,7 +2,7 @@ const { obtenerConfiguracionCorreo } = require('./correo');
 const original = process.env;
 beforeEach(() => {
   process.env = { NODE_ENV: 'test', SMTP_HOST: 'localhost', SMTP_PORT: '1025',
-    CORREO_REMITENTE: 'FarmaCom <reportes@farmacom.test>', SMTP_REQUIRE_TLS: 'false' };
+    CORREO_REMITENTE: 'MediNet <reportes@medinet.test>', SMTP_REQUIRE_TLS: 'false' };
 });
 afterEach(() => { process.env = original; });
 test('configura el buzón local sin autenticación ni acceso a archivos', () => {

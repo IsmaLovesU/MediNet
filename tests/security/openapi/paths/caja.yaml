@@ -2,7 +2,7 @@ coleccion:
   get:
     tags: [Caja]
     operationId: obtenerCajas
-    x-farmacom-roles: [dueno, administrador, dependiente]
+    x-medinet-roles: [dueno, administrador, dependiente]
     parameters:
       - { $ref: '../components/parameters.yaml#/FiltroIdSucursal' }
       - name: activa
@@ -17,7 +17,7 @@ sesionActual:
   get:
     tags: [Caja]
     operationId: obtenerSesionActualCaja
-    x-farmacom-roles: [dueno, administrador, dependiente]
+    x-medinet-roles: [dueno, administrador, dependiente]
     parameters:
       - { $ref: '../components/parameters.yaml#/Id' }
     responses:
@@ -29,7 +29,7 @@ cierres:
   get:
     tags: [Caja]
     operationId: obtenerCierresCaja
-    x-farmacom-roles: [dueno, administrador]
+    x-medinet-roles: [dueno, administrador]
     parameters:
       - { $ref: '../components/parameters.yaml#/FiltroIdSucursal' }
       - name: id_caja
@@ -46,7 +46,7 @@ resumenDiario:
   get:
     tags: [Caja]
     operationId: obtenerResumenDiarioCaja
-    x-farmacom-roles: [dueno, administrador]
+    x-medinet-roles: [dueno, administrador]
     parameters:
       - name: fecha
         in: query

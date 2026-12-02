@@ -9,7 +9,7 @@ const pool = require('./db');
 
 const DIRECTORIO_PREDETERMINADO = path.join(__dirname, 'migrations', 'versioned');
 const PATRON_MIGRACION = /^\d{3}_[a-z0-9_]+\.sql$/;
-const CLAVE_BLOQUEO = 'farmacom_migraciones';
+const CLAVE_BLOQUEO = 'medinet_migraciones';
 
 // Git conserva las migraciones con LF, pero una copia creada desde Windows
 // puede contener CRLF. El SQL es idéntico y debe producir el mismo checksum.

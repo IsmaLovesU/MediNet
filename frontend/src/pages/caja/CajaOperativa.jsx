@@ -97,7 +97,7 @@ export default function CajaOperativa() {
   const hayPagosPOSAbiertos = pagosPOSAbiertos.length > 0;
   const hayCambios = Boolean(formulario.turno || formulario.fondo_inicial || movimiento.monto || movimiento.motivo || datosCierre.efectivo_contado || datosCierre.observaciones);
   useAvisoCambiosCaja(hayCambios);
-  useEffect(() => { document.title = 'Operación de caja · FarmaCom'; }, []);
+  useEffect(() => { document.title = 'Operación de caja · MediNet'; }, []);
   useEffect(() => { if (!errorFormulario) setCampoError(null); }, [errorFormulario]);
   useEffect(() => {
     if (ultimoCierre) document.getElementById('resultado-cierre')?.focus();

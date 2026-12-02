@@ -11,7 +11,7 @@ import styles from '../../styles/ReportsUI.module.css';
 
 export default function Reportes() {
   React.useEffect(() => {
-    document.title = 'Reportes de ventas · FarmaCom';
+    document.title = 'Reportes de ventas · MediNet';
   }, []);
 
   const {

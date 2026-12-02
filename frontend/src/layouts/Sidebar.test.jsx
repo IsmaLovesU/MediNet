@@ -14,13 +14,13 @@ vi.mock('../api/auth', () => ({ logout: mocks.logout }));
 function Ruta() { return <span aria-label="Ruta actual">{useLocation().pathname}</span>; }
 function renderizar(ruta = '/inventario') { return render(<MemoryRouter initialEntries={[ruta]}><Sidebar abierta onCerrar={vi.fn()} onNavegar={vi.fn()} /><Ruta /></MemoryRouter>); }
 
-describe('Navegación por tareas de FarmaCom', () => {
+describe('Navegación por tareas de MediNet', () => {
   beforeEach(() => { vi.clearAllMocks(); mocks.rol = 'administrador'; });
   it.each(['dueno', 'administrador', 'dependiente', 'laboratorista'])('mantiene orden y accesos por rol: %s', (rol) => {
     mocks.rol = rol;
     renderizar();
     const esGestion = ['dueno', 'administrador'].includes(rol);
-    const nav = screen.getByRole('navigation', { name: 'Módulos de FarmaCom' });
+    const nav = screen.getByRole('navigation', { name: 'Módulos de MediNet' });
     const elementos = [...nav.querySelectorAll('a, button')].map(e => e.textContent);
     expect(screen.queryByRole('link', { name: 'Inicio' })).not.toBeInTheDocument();
     if (esGestion) {
@@ -64,7 +64,7 @@ describe('Navegación por tareas de FarmaCom', () => {
     const breadcrumb = screen.getByRole('navigation', { name: 'Ubicación actual' });
     expect(breadcrumb).toHaveTextContent(area);
     expect(breadcrumb).toHaveTextContent(nombre);
-    const nav = screen.getByRole('navigation', { name: 'Módulos de FarmaCom' });
+    const nav = screen.getByRole('navigation', { name: 'Módulos de MediNet' });
     expect(within(nav).getByRole('link', { name: nombre })).toHaveAttribute('aria-current', 'page');
     expect(nav.querySelectorAll('a[aria-current]')).toHaveLength(1);
   });
@@ -77,7 +77,7 @@ describe('Navegación por tareas de FarmaCom', () => {
     const breadcrumb = screen.getByRole('navigation', { name: 'Ubicación actual' });
     expect(breadcrumb).toHaveTextContent('Reportes');
     expect(breadcrumb).toHaveTextContent('Ventas');
-    const nav = screen.getByRole('navigation', { name: 'Módulos de FarmaCom' });
+    const nav = screen.getByRole('navigation', { name: 'Módulos de MediNet' });
     expect(within(nav).getByRole('link', { name: 'Dashboard' })).toHaveAttribute('aria-current', 'page');
     expect(screen.queryByRole('link', { name: 'Reportes' })).not.toBeInTheDocument();
   });

@@ -25,7 +25,7 @@ describe('Support', () => {
   it('muestra únicamente los temas disponibles para el rol autenticado', () => {
     renderizar();
 
-    expect(document.title).toBe('Ayuda · FarmaCom');
+    expect(document.title).toBe('Ayuda · MediNet');
     expect(screen.getByText('8 resultados')).toBeInTheDocument();
     expect(screen.getByText('Registrar una venta')).toBeInTheDocument();
     expect(screen.getByText('Consultar inventario por sucursal')).toBeInTheDocument();

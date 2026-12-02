@@ -85,7 +85,7 @@ describe('VentaPagoPOSService', () => {
   it('registra en un solo lugar los datos de un pago rechazado', async () => {
     const client = {};
     const evento = {
-      externalId: 'farmacom-pos-test',
+      externalId: 'medinet-pos-test',
       idEvento: 'evt_test_123',
       referenciaPago: 'pi_test_123',
     };
@@ -98,7 +98,7 @@ describe('VentaPagoPOSService', () => {
     )).resolves.toEqual({ procesado: true, estado: ESTADOS_PAGO_POS.RECHAZADO });
 
     expect(VentaDAO.actualizarPagoPOS).toHaveBeenCalledWith({
-      external_id: 'farmacom-pos-test',
+      external_id: 'medinet-pos-test',
       estado: ESTADOS_PAGO_POS.RECHAZADO,
       estado_pago: CODIGOS_ESTADO_PAGO_POS.MONTO_O_MONEDA_INVALIDA,
       evento_recurrente_id: 'evt_test_123',
@@ -109,7 +109,7 @@ describe('VentaPagoPOSService', () => {
   it('completa la venta pagada y enlaza el pago POS', async () => {
     const client = {};
     const evento = {
-      externalId: 'farmacom-pos-test',
+      externalId: 'medinet-pos-test',
       idEvento: 'evt_test_123',
       estado: 'succeeded',
       referenciaPago: 'pi_test_123',
@@ -156,7 +156,7 @@ describe('VentaPagoPOSService', () => {
       total: '10.00',
     }), client);
     expect(VentaDAO.actualizarPagoPOS).toHaveBeenCalledWith(expect.objectContaining({
-      external_id: 'farmacom-pos-test',
+      external_id: 'medinet-pos-test',
       estado: ESTADOS_PAGO_POS.PAGADO,
       id_venta: 22,
     }), client);
@@ -170,7 +170,7 @@ describe('VentaPagoPOSService', () => {
   describe('obtenerEstadoPagoPOS', () => {
     const pago = {
       id_pago_pos: 5,
-      external_id: 'farmacom-pos-test',
+      external_id: 'medinet-pos-test',
       id_sucursal: 1,
       id_usuario: 7,
       estado: ESTADOS_PAGO_POS.PENDIENTE,
@@ -215,7 +215,7 @@ describe('VentaPagoPOSService', () => {
       const client = {};
       const pago = {
         id_pago_pos: 5,
-        external_id: 'farmacom-pos-test',
+        external_id: 'medinet-pos-test',
         id_sucursal: 1,
         id_usuario: 7,
         id_sesion_caja: 9,
@@ -263,14 +263,14 @@ describe('VentaPagoPOSService', () => {
     it('rechaza pagos que no tienen una incidencia conciliable', async () => {
       VentaDAO.ejecutarEnTransaccion.mockImplementation((operacion) => operacion({}));
       VentaDAO.obtenerPagoPOSPorExternalId.mockResolvedValue({
-        external_id: 'farmacom-pos-test',
+        external_id: 'medinet-pos-test',
         id_sucursal: 1,
         id_usuario: 7,
         estado: ESTADOS_PAGO_POS.PROCESANDO,
       });
 
       await expect(conciliarPagoPOS(
-        'farmacom-pos-test',
+        'medinet-pos-test',
         { id_usuario: 7, id_sucursal: 1, rol: 'dependiente' },
       )).rejects.toMatchObject({ status: 409 });
     });

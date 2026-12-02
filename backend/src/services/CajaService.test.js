@@ -239,7 +239,7 @@ describe('CajaService', () => {
 
     it('recupera los pagos que deben seguirse al recargar la caja', async () => {
       const sesion = { id_sesion_caja: 1, id_usuario_apertura: 2 };
-      const pagos = [{ external_id: 'farmacom-pos-1', estado: 'procesando' }];
+      const pagos = [{ external_id: 'medinet-pos-1', estado: 'procesando' }];
       CajaDAO.obtenerCajaPorId.mockResolvedValue({ id_caja: 1, id_sucursal: 1 });
       CajaDAO.obtenerSesionAbiertaPorCaja.mockResolvedValue(sesion);
       CajaDAO.obtenerPagosPOSAbiertosSesion.mockResolvedValue(pagos);

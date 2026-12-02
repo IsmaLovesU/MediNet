@@ -1,4 +1,4 @@
-name: farmacom
+name: medinet
 
 services:
   db:

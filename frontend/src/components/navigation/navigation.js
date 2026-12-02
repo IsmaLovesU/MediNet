@@ -60,5 +60,5 @@ export function contextoNavegacion(pathname) {
     return { area: 'Laboratorio', pagina: 'Expediente', destino: '/laboratorio/pacientes' };
   }
   return rutas.find(({ path }) => pathname === path || pathname.startsWith(`${path}/`))
-    || { area: 'FarmaCom', pagina: null, destino: null };
+    || { area: 'MediNet', pagina: null, destino: null };
 }

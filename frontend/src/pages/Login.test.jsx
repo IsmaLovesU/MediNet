@@ -46,11 +46,11 @@ describe('pantalla de login', () => {
 
     renderizar();
 
-    await user.type(screen.getByLabelText('Correo electrónico'), 'admin@farmacom.test');
+    await user.type(screen.getByLabelText('Correo electrónico'), 'admin@medinet.test');
     await user.type(screen.getByLabelText('Contraseña'), 'secreta123');
     await user.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
 
-    await waitFor(() => expect(login).toHaveBeenCalledWith('admin@farmacom.test', 'secreta123'));
+    await waitFor(() => expect(login).toHaveBeenCalledWith('admin@medinet.test', 'secreta123'));
     expect(dispatch).toHaveBeenCalledWith({
       type: 'LOGIN',
       payload: { usuario: { id_usuario: 1, rol: 'administrador', id_sucursal: 3 }, sucursalActivaId: 3 },
@@ -64,7 +64,7 @@ describe('pantalla de login', () => {
 
     renderizar();
 
-    await user.type(screen.getByLabelText('Correo electrónico'), 'labo@farmacom.test');
+    await user.type(screen.getByLabelText('Correo electrónico'), 'labo@medinet.test');
     await user.type(screen.getByLabelText('Contraseña'), 'secreta123');
     await user.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
 
@@ -77,7 +77,7 @@ describe('pantalla de login', () => {
 
     renderizar();
 
-    await user.type(screen.getByLabelText('Correo electrónico'), 'admin@farmacom.test');
+    await user.type(screen.getByLabelText('Correo electrónico'), 'admin@medinet.test');
     await user.type(screen.getByLabelText('Contraseña'), 'incorrecta');
     await user.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
 
@@ -92,7 +92,7 @@ describe('pantalla de login', () => {
 
     renderizar();
 
-    await user.type(screen.getByLabelText('Correo electrónico'), 'admin@farmacom.test');
+    await user.type(screen.getByLabelText('Correo electrónico'), 'admin@medinet.test');
     await user.type(screen.getByLabelText('Contraseña'), 'incorrecta');
     await user.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
 
@@ -120,7 +120,7 @@ describe('pantalla de login', () => {
 
     renderizar();
 
-    await user.type(screen.getByLabelText('Correo electrónico'), 'admin@farmacom.test');
+    await user.type(screen.getByLabelText('Correo electrónico'), 'admin@medinet.test');
     await user.type(screen.getByLabelText('Contraseña'), 'secreta123');
     await user.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
 

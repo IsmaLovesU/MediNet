@@ -39,7 +39,7 @@ const crearEstadoInicial = () => ({
   carritoActivoId: 'carrito-1',
 });
 
-const PREFIJO_PERSISTENCIA = 'farmacom:carritos:v1';
+const PREFIJO_PERSISTENCIA = 'medinet:carritos:v1';
 
 const normalizarEstadoPersistido = (valor) => {
   if (!valor || !Array.isArray(valor.carritos) || valor.carritos.length === 0) {

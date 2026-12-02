@@ -33,7 +33,7 @@ export default function ResumenProductosVentas() {
   const { pagina, limite } = leerPaginacionURL(params, PREFIJO_PAGINACION);
   const { datos, cargando, error, recargar } = useResumenProductos(filtros);
 
-  useEffect(() => { document.title = 'Resumen de productos vendidos · FarmaCom'; }, []);
+  useEffect(() => { document.title = 'Resumen de productos vendidos · MediNet'; }, []);
 
   const totales = useMemo(() => datos.reduce((acumulado, producto) => ({
     cantidad: acumulado.cantidad + Number(producto.cantidad_vendida || 0),

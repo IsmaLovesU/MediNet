@@ -29,12 +29,12 @@ test('envía por SMTP local un correo MIME con adjunto en memoria', async () => 
   try {
     await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
     process.env = { NODE_ENV: 'test', SMTP_HOST: '127.0.0.1', SMTP_PORT: String(server.address().port),
-      SMTP_REQUIRE_TLS: 'false', CORREO_REMITENTE: 'FarmaCom <reportes@farmacom.test>' };
+      SMTP_REQUIRE_TLS: 'false', CORREO_REMITENTE: 'MediNet <reportes@medinet.test>' };
     const pdf = Buffer.from('%PDF-1.7 prueba con bytes');
     const resultado = await Correo.enviar({ destinatario: 'dueno@example.com', asunto: 'Resumen del día',
-      texto: 'Resumen provisional de ventas.', messageId: '<prueba@farmacom.local>',
+      texto: 'Resumen provisional de ventas.', messageId: '<prueba@medinet.local>',
       adjuntos: [{ filename: 'resumen.pdf', content: pdf, contentType: 'application/pdf' }] });
-    expect(resultado.messageId).toBe('<prueba@farmacom.local>');
+    expect(resultado.messageId).toBe('<prueba@medinet.local>');
     expect(recibido).toContain('To: dueno@example.com');
     expect(recibido).toContain('Content-Type: application/pdf');
     expect(recibido).toContain(pdf.toString('base64'));

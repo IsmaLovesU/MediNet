@@ -39,7 +39,7 @@ export default function HistorialCaja() {
   const claveFiltros = JSON.stringify(filtros);
   const [borrador, setBorrador] = useState(filtros);
   useEffect(() => { setBorrador(JSON.parse(claveFiltros)); }, [claveFiltros]);
-  useEffect(() => { document.title = 'Historial de cierres · FarmaCom'; }, []);
+  useEffect(() => { document.title = 'Historial de cierres · MediNet'; }, []);
   const setFiltros = (valores) => setParametros((actuales) => {
     const siguientes = new URLSearchParams(actuales);
     Object.entries(valores).forEach(([campo, valor]) => valor ? siguientes.set(campo, valor) : siguientes.delete(campo));

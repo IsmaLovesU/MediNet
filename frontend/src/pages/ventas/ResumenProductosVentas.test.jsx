@@ -41,7 +41,7 @@ describe('ResumenProductosVentas', () => {
     const totales = screen.getByLabelText('Totales de productos vendidos');
     expect(within(totales).getByText('25')).toBeInTheDocument();
     expect(within(totales).getByText(/Q\s*75\.00/)).toBeInTheDocument();
-    expect(document.title).toBe('Resumen de productos vendidos · FarmaCom');
+    expect(document.title).toBe('Resumen de productos vendidos · MediNet');
   });
 
   it('muestra un estado vacío con una acción siguiente clara', () => {

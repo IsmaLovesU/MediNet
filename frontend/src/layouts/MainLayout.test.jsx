@@ -51,7 +51,7 @@ const renderizarLayout = (rutaInicial = '/inventario/productos') =>
   );
 
 const obtenerSidebar = () => document.getElementById('sidebar-principal');
-const CLAVE_PREFERENCIA_SIDEBAR = 'farmacom:sidebar-abierta';
+const CLAVE_PREFERENCIA_SIDEBAR = 'medinet:sidebar-abierta';
 
 describe('MainLayout y Sidebar', () => {
   beforeEach(() => {

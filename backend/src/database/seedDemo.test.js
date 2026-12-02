@@ -23,7 +23,7 @@ describe('seed de demostración', () => {
   let ruta;
 
   beforeEach(async () => {
-    directorio = await fs.mkdtemp(path.join(os.tmpdir(), 'farmacom-seed-'));
+    directorio = await fs.mkdtemp(path.join(os.tmpdir(), 'medinet-seed-'));
     ruta = path.join(directorio, 'demo.sql');
     await fs.writeFile(ruta, 'INSERT INTO ejemplo VALUES (1);', 'utf8');
   });

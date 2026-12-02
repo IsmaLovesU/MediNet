@@ -8,8 +8,8 @@ const numero = (valor) => new Intl.NumberFormat('es-GT').format(Number(valor || 
 // Recibe la misma copia de datos para descargas y adjuntos.
 const generar = async (reporte) => {
   const doc = await PDFDocument.create();
-  doc.setTitle(`FarmaCom - Resumen diario ${reporte.fecha}`);
-  doc.setAuthor('FarmaCom');
+  doc.setTitle(`MediNet - Resumen diario ${reporte.fecha}`);
+  doc.setAuthor('MediNet');
   doc.setLanguage('es-GT');
   const regular = await doc.embedFont(StandardFonts.Helvetica);
   const negrita = await doc.embedFont(StandardFonts.HelveticaBold);
@@ -53,7 +53,7 @@ const generar = async (reporte) => {
   };
   const nuevaPagina = () => {
     pagina = doc.addPage([595, 842]);
-    texto('FarmaCom', margen, 798, { size: 18, bold: true, color: acento });
+    texto('MediNet', margen, 798, { size: 18, bold: true, color: acento });
     texto('Reporte de ventas', 555, 800, { right: true, size: 9, color: secundario });
     texto(reporte.fecha, 555, 784, { right: true, size: 10, bold: true });
     pagina.drawLine({ start: { x: margen, y: 771 }, end: { x: 555, y: 771 }, thickness: 0.6, color: borde });
@@ -174,7 +174,7 @@ const generar = async (reporte) => {
   const paginas = doc.getPages();
   paginas.forEach((p, i) => {
     pagina = p;
-    texto('FarmaCom · Resumen diario de ventas', margen, 29, { size: 8, color: secundario });
+    texto('MediNet · Resumen diario de ventas', margen, 29, { size: 8, color: secundario });
     texto(`${i + 1} / ${paginas.length}`, 555, 29, { size: 8, right: true, color: secundario });
   });
   return Buffer.from(await doc.save());

@@ -41,7 +41,7 @@ historialCompras:
   get:
     tags: [Clientes]
     operationId: obtenerHistorialComprasCliente
-    x-farmacom-roles: [dueno, administrador, dependiente]
+    x-medinet-roles: [dueno, administrador, dependiente]
     parameters:
       - { $ref: '../components/parameters.yaml#/Id' }
       - { $ref: '../components/parameters.yaml#/FiltroIdSucursal' }

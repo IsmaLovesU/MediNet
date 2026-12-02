@@ -73,8 +73,8 @@ export default function VentaAnularModal({
           <div role="alert" className={styles.notice}>
             <CreditCard size={18} aria-hidden="true" />
             <div>
-              <strong>Esta venta no se puede anular desde FarmaCom.</strong>
-              <p>Gestiona el pago como reembolso en Recurrente. FarmaCom no modificará la caja ni las existencias de esta venta.</p>
+              <strong>Esta venta no se puede anular desde MediNet.</strong>
+              <p>Gestiona el pago como reembolso en Recurrente. MediNet no modificará la caja ni las existencias de esta venta.</p>
             </div>
           </div>
           <div className={styles.dialogActions}>

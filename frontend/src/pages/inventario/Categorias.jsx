@@ -31,7 +31,7 @@ export default function Categorias() {
   const hayCambios = formulario.nombre !== formularioBase.nombre;
 
   useEffect(() => {
-    document.title = 'Categorías · FarmaCom';
+    document.title = 'Categorías · MediNet';
   }, []);
 
   const actualizarBusqueda = (valor) => {

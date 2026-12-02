@@ -24,7 +24,7 @@ describe('useSeguimientoPagoPOS', () => {
 
     renderHook(() => useSeguimientoPagoPOS({
       activo: true,
-      externalId: 'farmacom-pos-1',
+      externalId: 'medinet-pos-1',
       onEstado,
       onError: vi.fn(),
     }));
@@ -46,7 +46,7 @@ describe('useSeguimientoPagoPOS', () => {
 
     renderHook(() => useSeguimientoPagoPOS({
       activo: true,
-      externalId: 'farmacom-pos-1',
+      externalId: 'medinet-pos-1',
       onEstado,
       onError: vi.fn(),
     }));

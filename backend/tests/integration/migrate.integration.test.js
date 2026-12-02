@@ -15,7 +15,7 @@ describe('ejecutor de migraciones con PostgreSQL real', () => {
 
   beforeAll(async () => {
     validarBaseIntegracion();
-    directorio = await fs.mkdtemp(path.join(os.tmpdir(), 'farmacom-migrations-'));
+    directorio = await fs.mkdtemp(path.join(os.tmpdir(), 'medinet-migrations-'));
 
     const administrador = new Pool({
       host: process.env.DB_HOST,

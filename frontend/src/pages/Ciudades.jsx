@@ -118,7 +118,7 @@ export default function Ciudades() {
   const [eliminandoId, setEliminandoId] = useState(null);
 
   useEffect(() => {
-    document.title = 'Ciudades · FarmaCom';
+    document.title = 'Ciudades · MediNet';
   }, []);
 
   const ciudadesFiltradas = useMemo(() => {

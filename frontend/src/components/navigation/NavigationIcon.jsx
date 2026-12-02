@@ -1,6 +1,6 @@
 import React from 'react';
 
-// FarmaCom's navigation symbols: a shared 24-unit grid, open corners and 1.5-unit strokes.
+// MediNet's navigation symbols: a shared 24-unit grid, open corners and 1.5-unit strokes.
 // They describe the pharmacy's objects rather than shopping or generic app categories.
 const dibujos = {
   menu: <path d="M4 6h16M4 12h16M4 18h16" />,

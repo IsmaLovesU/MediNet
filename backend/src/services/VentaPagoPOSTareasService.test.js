@@ -18,7 +18,7 @@ const {
 
 const pago = {
   id_pago_pos: 5,
-  external_id: 'farmacom-pos-test',
+  external_id: 'medinet-pos-test',
   comando_recurrente_id: 'tsc_test_123',
   terminal_id: 'trm_test_123',
   total: '8.00',
@@ -27,7 +27,7 @@ const pago = {
 
 const comandoBase = {
   id: 'tsc_test_123',
-  external_id: 'farmacom-pos-test',
+  external_id: 'medinet-pos-test',
   terminal_id: 'trm_test_123',
   amount_in_cents: 800,
   currency: 'GTQ',

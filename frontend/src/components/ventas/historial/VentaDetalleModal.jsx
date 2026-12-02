@@ -165,7 +165,7 @@ export default function VentaDetalleModal({ idVenta, onClose, onVentaAnulada }) 
             {venta.estado === 'completada' && venta.metodo_pago === 'tarjeta' && (
               <div className={styles.notice}>
                 <CreditCard size={18} aria-hidden="true" />
-                <p>Las ventas con tarjeta requieren un reembolso en Recurrente y no se anulan directamente desde FarmaCom.</p>
+                <p>Las ventas con tarjeta requieren un reembolso en Recurrente y no se anulan directamente desde MediNet.</p>
               </div>
             )}
 

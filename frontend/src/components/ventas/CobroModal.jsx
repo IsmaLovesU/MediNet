@@ -184,7 +184,7 @@ export default function CobroModal({
                   </strong>
                   <p>
                     {esIncidencia
-                      ? 'No vuelvas a cobrar. Usa la conciliación para completar únicamente la venta en FarmaCom.'
+                      ? 'No vuelvas a cobrar. Usa la conciliación para completar únicamente la venta en MediNet.'
                       : pagoEnviado
                       ? 'La venta se registrará automáticamente cuando el POS confirme el pago. No cierres esta ventana.'
                       : 'Acerca o inserta la tarjeta. La venta se registrará únicamente cuando el POS confirme el pago.'}

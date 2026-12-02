@@ -1,7 +1,7 @@
 ---
 env:
   contexts:
-    - name: FarmaCom
+    - name: MediNet
       urls:
         - ${ZAP_TARGET_URL}
       includePaths:
@@ -46,7 +46,7 @@ jobs:
   - type: openapi
     parameters:
       apiFile: /zap/wrk/openapi/read-only.yaml
-      context: FarmaCom
+      context: MediNet
       user: administrador-pruebas
       targetUrl: ${ZAP_TARGET_URL}
 
@@ -59,7 +59,7 @@ jobs:
       template: risk-confidence-html
       reportDir: /zap/wrk/results
       reportFile: authenticated-read.html
-      reportTitle: FarmaCom - análisis autenticado de lectura
+      reportTitle: MediNet - análisis autenticado de lectura
       reportDescription: Análisis pasivo autenticado de las operaciones de lectura.
       displayReport: false
     risks: [high, medium, low, info]
@@ -70,7 +70,7 @@ jobs:
       template: traditional-json
       reportDir: /zap/wrk/results
       reportFile: authenticated-read.json
-      reportTitle: FarmaCom - análisis autenticado de lectura
+      reportTitle: MediNet - análisis autenticado de lectura
       reportDescription: Análisis pasivo autenticado de las operaciones de lectura.
       displayReport: false
     risks: [high, medium, low, info]

@@ -32,7 +32,7 @@ export default function Pacientes() {
     : laboratorios.find(l => String(l.id_laboratorio) === laboratorioURL)?.id_laboratorio
       ?? laboratorios[0]?.id_laboratorio ?? null;
   useEffect(() => {
-    document.title = 'Pacientes de laboratorio · FarmaCom';
+    document.title = 'Pacientes de laboratorio · MediNet';
   }, []);
 
   const busqueda = searchParams.get('q') || '';

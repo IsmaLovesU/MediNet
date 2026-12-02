@@ -119,16 +119,16 @@ describe('ClienteRoutes - contactos', () => {
   it('normaliza el correo antes de llamar al servicio', async () => {
     const respuesta = await request(crearApp())
       .post('/api/clientes/3/correos')
-      .send({ correo: ' Ana@FarmaCom.Test ' });
+      .send({ correo: ' Ana@MediNet.Test ' });
 
     expect(respuesta.status).toBe(201);
-    expect(ClienteContactoService.agregarCorreo).toHaveBeenCalledWith(3, 'ana@farmacom.test');
+    expect(ClienteContactoService.agregarCorreo).toHaveBeenCalledWith(3, 'ana@medinet.test');
   });
 
   it('rechaza un correo con formato inválido', async () => {
     const respuesta = await request(crearApp())
       .post('/api/clientes/3/correos')
-      .send({ correo: 'ana@farmacom' });
+      .send({ correo: 'ana@medinet' });
 
     expect(respuesta.status).toBe(400);
     expect(respuesta.body.errores[0].msg).toBe('El correo no tiene un formato válido');
@@ -141,12 +141,12 @@ describe('ClienteRoutes - contactos', () => {
 
     const actualizado = await request(crearApp())
       .put('/api/clientes/3/correos/4')
-      .send({ correo: 'nuevo@farmacom.test' });
+      .send({ correo: 'nuevo@medinet.test' });
     const eliminado = await request(crearApp()).delete('/api/clientes/3/correos/4');
 
     expect(actualizado.status).toBe(200);
     expect(eliminado.status).toBe(200);
-    expect(ClienteContactoService.actualizarCorreo).toHaveBeenCalledWith(3, 4, 'nuevo@farmacom.test');
+    expect(ClienteContactoService.actualizarCorreo).toHaveBeenCalledWith(3, 4, 'nuevo@medinet.test');
     expect(ClienteContactoService.eliminarCorreo).toHaveBeenCalledWith(3, 4);
   });
 

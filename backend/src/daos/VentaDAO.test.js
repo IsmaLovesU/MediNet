@@ -195,7 +195,7 @@ describe('VentaDAO', () => {
     ];
 
     await VentaDAO.crearPagoPOS({
-      external_id: 'farmacom-pos-test',
+      external_id: 'medinet-pos-test',
       id_sucursal: 1,
       id_usuario: 7,
       id_sesion_caja: 9,
@@ -209,7 +209,7 @@ describe('VentaDAO', () => {
     expect(client.query).toHaveBeenCalledWith(
       expect.stringMatching(/INSERT INTO pago_pos[\s\S]*\$9::jsonb/),
       [
-        'farmacom-pos-test',
+        'medinet-pos-test',
         1,
         7,
         9,
@@ -230,14 +230,14 @@ describe('VentaDAO', () => {
     };
 
     await VentaDAO.obtenerPagoPOSPorExternalId(
-      'farmacom-pos-test',
+      'medinet-pos-test',
       client,
       true,
     );
 
     expect(client.query).toHaveBeenCalledWith(
       expect.stringContaining('FOR UPDATE'),
-      ['farmacom-pos-test'],
+      ['medinet-pos-test'],
     );
   });
 
@@ -356,7 +356,7 @@ describe('VentaDAO', () => {
     };
 
     const resultado = await VentaDAO.actualizarPagoPOS({
-      external_id: 'farmacom-pos-test',
+      external_id: 'medinet-pos-test',
       estado: 'aprobado',
       estado_pago: 'completado',
       comando_recurrente_id: null,
@@ -370,7 +370,7 @@ describe('VentaDAO', () => {
     expect(client.query).toHaveBeenCalledWith(
       expect.stringContaining('UPDATE pago_pos'),
       [
-        'farmacom-pos-test',
+        'medinet-pos-test',
         'aprobado',
         'completado',
         null,
@@ -592,9 +592,9 @@ describe('VentaDAO - stock del carrito y cancelación', () => {
   });
 
   it('consulta un pago POS sin bloquearlo por defecto', async () => {
-    const cliente = crearCliente([{ external_id: 'farmacom-pos-1' }]);
+    const cliente = crearCliente([{ external_id: 'medinet-pos-1' }]);
 
-    await VentaDAO.obtenerPagoPOSPorExternalId('farmacom-pos-1', cliente);
+    await VentaDAO.obtenerPagoPOSPorExternalId('medinet-pos-1', cliente);
 
     expect(cliente.query.mock.calls[0][0]).not.toContain('FOR UPDATE');
   });
@@ -613,12 +613,12 @@ describe('VentaDAO - stock del carrito y cancelación', () => {
   });
 
   it('actualiza solo el estado de un pago POS conservando el resto de campos', async () => {
-    const cliente = crearCliente([{ external_id: 'farmacom-pos-1', estado: 'fallido' }]);
+    const cliente = crearCliente([{ external_id: 'medinet-pos-1', estado: 'fallido' }]);
 
-    await VentaDAO.actualizarPagoPOS({ external_id: 'farmacom-pos-1', estado: 'fallido' }, cliente);
+    await VentaDAO.actualizarPagoPOS({ external_id: 'medinet-pos-1', estado: 'fallido' }, cliente);
 
     expect(cliente.query.mock.calls[0][1]).toEqual([
-        'farmacom-pos-1', 'fallido', null, null, null, null, null, null, null, null,
+        'medinet-pos-1', 'fallido', null, null, null, null, null, null, null, null,
     ]);
   });
 
@@ -637,10 +637,10 @@ describe('VentaDAO - stock del carrito y cancelación', () => {
   });
 
   it('registra la incidencia y conserva las referencias del proveedor', async () => {
-    const cliente = crearCliente([{ external_id: 'farmacom-pos-1', estado: 'incidencia' }]);
+    const cliente = crearCliente([{ external_id: 'medinet-pos-1', estado: 'incidencia' }]);
 
     await VentaDAO.registrarIncidenciaPagoPOS({
-      external_id: 'farmacom-pos-1',
+      external_id: 'medinet-pos-1',
       estado_pago: 'succeeded',
       evento_recurrente_id: 'evt-1',
       referencia_pago: 'pay-1',
@@ -652,7 +652,7 @@ describe('VentaDAO - stock del carrito y cancelación', () => {
 
     expect(cliente.query.mock.calls[0][0]).toContain("estado = 'incidencia'");
     expect(cliente.query.mock.calls[0][1]).toEqual([
-      'farmacom-pos-1', 'succeeded', 'evt-1', 'pay-1', 'auth-1', '4242',
+      'medinet-pos-1', 'succeeded', 'evt-1', 'pay-1', 'auth-1', '4242',
       'venta_incompleta', 'Error local',
     ]);
   });

@@ -27,7 +27,7 @@ describe('ejecutor de migraciones', () => {
   let directorio;
 
   beforeEach(async () => {
-    directorio = await fs.mkdtemp(path.join(os.tmpdir(), 'farmacom-migraciones-'));
+    directorio = await fs.mkdtemp(path.join(os.tmpdir(), 'medinet-migraciones-'));
   });
 
   afterEach(async () => {

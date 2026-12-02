@@ -1,8 +1,8 @@
-# FarmaCom — propuesta de rediseño
+# MediNet — propuesta de rediseño
 
 **Estado: preliminar, pendiente de validación del equipo.**
 
-Este documento registra la propuesta implementada para evaluar el rediseño de FarmaCom, el sistema de gestión de Farmacia San Gabriel. No constituye una identidad visual definitiva ni una orden de migrar todas las pantallas. Las decisiones visuales pueden cambiar según las pruebas y la revisión del equipo.
+Este documento registra la propuesta implementada para evaluar el rediseño de MediNet, el sistema de gestión de Farmacia San Gabriel. No constituye una identidad visual definitiva ni una orden de migrar todas las pantallas. Las decisiones visuales pueden cambiar según las pruebas y la revisión del equipo.
 
 ## Objetivo y alcance
 
@@ -28,13 +28,13 @@ Un marco verde grisáceo contiene la navegación; el trabajo se realiza sobre un
 | Uso | Propuesta actual |
 | --- | --- |
 | Interfaz, navegación y tablas | Public Sans (alternativa en comparación) |
-| Nombre FarmaCom en la sidebar | Public Sans, 22 px, peso 700, espaciado −0,025 em |
+| Nombre MediNet en la sidebar | Public Sans, 22 px, peso 700, espaciado −0,025 em |
 | Título de inventario | 24 px, peso 600 |
 | Información y controles | Principalmente 13–14 px |
 | Datos secundarios | Principalmente 12 px |
 | Cifras comparables | Numerales tabulares y alineación derecha |
 
-La marca en la sidebar muestra únicamente «FarmaCom» y «Farmacia San Gabriel». Se descartó el símbolo de la F en esta iteración. No agregar otro logo sin discutirlo con el equipo.
+La marca en la sidebar muestra únicamente «MediNet» y «Farmacia San Gabriel». Se descartó el símbolo de la F en esta iteración. No agregar otro logo sin discutirlo con el equipo.
 
 Public Sans es la alternativa actualmente aplicada para compararla con IBM Plex Sans y Source Sans 3, probadas en las iteraciones anteriores. Se mantienen tamaños, pesos y colores para evaluar la familia sin mezclar otros cambios. Inter se descartó por preferencia del equipo. Public Sans también reemplaza a Manrope en la marca y los encabezados para unificar la tipografía; su jerarquía se distingue por tamaño y peso. No hay una elección definitiva; validar lectura de tildes, cifras y nombres largos antes de extender los ajustes de escala. La familia de interfaz se define en `--font-sans` y la de marca y encabezados en `--font-headline`; los estilos locales deben referenciar esas variables.
 
@@ -103,14 +103,14 @@ Los estados normales son neutros. Las alertas reciben texto más marcado y un fo
 - El historial conserva sucursal, rango de fechas, paginación y vista activa en la URL; sus filtros comparten controles, densidad y foco visible con las pantallas de gestión.
 - Cada venta agrupa identificador y fecha, sucursal y responsable, y mantiene cliente, artículos, pago, total y estado disponibles en una tabla semántica que se adapta a lista en móvil.
 - El detalle de venta usa un diálogo accesible, ofrece recuperación ante errores y presenta productos, cobro y datos de anulación sin depender solo del color.
-- La anulación exige una confirmación explícita y un motivo; las ventas con tarjeta conservan las indicaciones de reembolso en Recurrente y no alteran caja ni existencias desde FarmaCom.
+- La anulación exige una confirmación explícita y un motivo; las ventas con tarjeta conservan las indicaciones de reembolso en Recurrente y no alteran caja ni existencias desde MediNet.
 - El resumen por producto comparte el rango y la sucursal del historial, presenta productos distintos, unidades e ingresos como totales discretos y conserva la tabla como contenido principal.
 - Las listas extensas del resumen se dividen en páginas de hasta 25 productos; página y tamaño usan parámetros propios en la URL para no sobrescribir el estado de la vista de ventas.
 - Producto, unidades vendidas e ingresos generados mantienen numerales localizados y se transforman en una lista etiquetada en móvil sin ocultar los totales del período.
 
 ### Acceso y gestión
 
-- Login divide la identidad de FarmaCom y el formulario en dos superficies claras; en móvil prioriza únicamente el acceso.
+- Login divide la identidad de MediNet y el formulario en dos superficies claras; en móvil prioriza únicamente el acceso.
 - Usuarios, Sucursales, Laboratorios, Ciudades y Clientes comparten una hoja de trabajo, títulos, búsquedas, métricas discretas y acciones compactas.
 - Las búsquedas se reflejan en `?q=` para conservar el estado al navegar.
 - Las tablas usan semántica nativa y se convierten en listas etiquetadas en móvil.

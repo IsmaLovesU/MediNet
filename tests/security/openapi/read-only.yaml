@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: FarmaCom - superficie de lectura para pruebas de seguridad
+  title: MediNet - superficie de lectura para pruebas de seguridad
   version: 1.0.0
   description: >-
     Contrato limitado a operaciones sin efectos de escritura. Los valores de

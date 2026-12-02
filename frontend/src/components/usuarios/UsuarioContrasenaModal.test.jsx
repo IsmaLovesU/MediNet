@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import UsuarioContrasenaModal from './UsuarioContrasenaModal.jsx';
 
-const usuario = { nombre_usuario: 'Ana López', correo_usuario: 'ana@farmacom.com' };
+const usuario = { nombre_usuario: 'Ana López', correo_usuario: 'ana@medinet.com' };
 const montar = (props = {}) => {
   const callbacks = { onClose: vi.fn(), onSubmit: vi.fn().mockResolvedValue({}), onSuccess: vi.fn(), ...props };
   render(<UsuarioContrasenaModal usuario={usuario} {...callbacks} />);

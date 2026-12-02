@@ -142,37 +142,37 @@ describe('ClienteContactoService', () => {
 
     it('guarda el correo en minúsculas', async () => {
       ClienteEmailDAO.obtenerPorClienteYCorreo.mockResolvedValue(null);
-      ClienteEmailDAO.crear.mockResolvedValue({ id_email: 1, correo: 'ana@farmacom.test' });
+      ClienteEmailDAO.crear.mockResolvedValue({ id_email: 1, correo: 'ana@medinet.test' });
 
-      await ClienteContactoService.agregarCorreo(3, ' Ana@FarmaCom.Test ');
+      await ClienteContactoService.agregarCorreo(3, ' Ana@MediNet.Test ');
 
-      expect(ClienteEmailDAO.crear).toHaveBeenCalledWith({ id_cliente: 3, correo: 'ana@farmacom.test' });
+      expect(ClienteEmailDAO.crear).toHaveBeenCalledWith({ id_cliente: 3, correo: 'ana@medinet.test' });
     });
 
     it('rechaza un correo con formato inválido', async () => {
-      await expect(ClienteContactoService.agregarCorreo(3, 'ana@farmacom')).rejects.toMatchObject({
+      await expect(ClienteContactoService.agregarCorreo(3, 'ana@medinet')).rejects.toMatchObject({
         statusCode: 400,
         message: 'El correo no tiene un formato válido',
       });
     });
 
     it('detecta un correo duplicado en el mismo cliente', async () => {
-      ClienteEmailDAO.obtenerPorClienteYCorreo.mockResolvedValue({ id_email: 4, correo: 'ana@farmacom.test' });
+      ClienteEmailDAO.obtenerPorClienteYCorreo.mockResolvedValue({ id_email: 4, correo: 'ana@medinet.test' });
 
-      await expect(ClienteContactoService.agregarCorreo(3, 'ANA@farmacom.test')).rejects.toMatchObject({
+      await expect(ClienteContactoService.agregarCorreo(3, 'ANA@medinet.test')).rejects.toMatchObject({
         statusCode: 409,
         message: 'El cliente ya tiene registrado ese correo',
       });
     });
 
     it('permite actualizar el correo cuando el único coincidente es el mismo registro', async () => {
-      ClienteEmailDAO.obtenerPorId.mockResolvedValue({ id_email: 4, id_cliente: 3, correo: 'ana@farmacom.test' });
+      ClienteEmailDAO.obtenerPorId.mockResolvedValue({ id_email: 4, id_cliente: 3, correo: 'ana@medinet.test' });
       ClienteEmailDAO.obtenerPorClienteYCorreo.mockResolvedValue({ id_email: 4 });
-      ClienteEmailDAO.actualizar.mockResolvedValue({ id_email: 4, correo: 'ana.nueva@farmacom.test' });
+      ClienteEmailDAO.actualizar.mockResolvedValue({ id_email: 4, correo: 'ana.nueva@medinet.test' });
 
       await expect(
-        ClienteContactoService.actualizarCorreo(3, 4, 'ana.nueva@farmacom.test'),
-      ).resolves.toEqual({ id_email: 4, correo: 'ana.nueva@farmacom.test' });
+        ClienteContactoService.actualizarCorreo(3, 4, 'ana.nueva@medinet.test'),
+      ).resolves.toEqual({ id_email: 4, correo: 'ana.nueva@medinet.test' });
     });
 
     it('elimina un correo del cliente', async () => {

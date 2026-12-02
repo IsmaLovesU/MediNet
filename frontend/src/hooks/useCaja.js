@@ -16,7 +16,7 @@ const obtenerMensajeError = (error, mensajePredeterminado) => (
 
 const aCentavos = (monto) => Math.round(Number(monto || 0) * 100);
 const aMonto = (centavos) => (centavos / 100).toFixed(2);
-const CLAVE_CAJA_SELECCIONADA = 'farmacom:caja-seleccionada';
+const CLAVE_CAJA_SELECCIONADA = 'medinet:caja-seleccionada';
 
 const obtenerClaveCaja = (idSucursal) => (
   idSucursal ? `${CLAVE_CAJA_SELECCIONADA}:${idSucursal}` : null

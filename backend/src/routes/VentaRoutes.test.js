@@ -152,7 +152,7 @@ describe('VentaRoutes - carrito y consultas', () => {
   });
 
   it('conserva el identificador del carrito que originó el pago POS', async () => {
-    VentaService.crearPagoPOS.mockResolvedValue({ external_id: 'farmacom-pos-1' });
+    VentaService.crearPagoPOS.mockResolvedValue({ external_id: 'medinet-pos-1' });
     const { metodo_pago: _metodo, monto_recibido: _monto, ...pagoPOS } = carrito;
 
     const respuesta = await request(crearApp())
@@ -199,11 +199,11 @@ describe('VentaRoutes - carrito y consultas', () => {
     VentaService.conciliarPagoPOS.mockResolvedValue({ estado: 'pagado', id_venta: 22 });
 
     const respuesta = await request(crearApp())
-      .post('/api/ventas/tarjeta/pos/farmacom-pos-1/conciliar');
+      .post('/api/ventas/tarjeta/pos/medinet-pos-1/conciliar');
 
     expect(respuesta.status).toBe(200);
     expect(VentaService.conciliarPagoPOS).toHaveBeenCalledWith(
-      'farmacom-pos-1',
+      'medinet-pos-1',
       expect.objectContaining({ id_usuario: 7 }),
     );
   });

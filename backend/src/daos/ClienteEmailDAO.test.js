@@ -7,15 +7,15 @@ describe('ClienteEmailDAO', () => {
   beforeEach(() => jest.clearAllMocks());
 
   it('crea un correo para un cliente', async () => {
-    const fila = { id_email: 1, id_cliente: 3, correo: 'ana@farmacom.test' };
+    const fila = { id_email: 1, id_cliente: 3, correo: 'ana@medinet.test' };
     pool.query.mockResolvedValue({ rows: [fila] });
 
     await expect(
-      ClienteEmailDAO.crear({ id_cliente: 3, correo: 'ana@farmacom.test' }),
+      ClienteEmailDAO.crear({ id_cliente: 3, correo: 'ana@medinet.test' }),
     ).resolves.toEqual(fila);
     expect(pool.query).toHaveBeenCalledWith(
       expect.stringContaining('INSERT INTO cliente_email'),
-      [3, 'ana@farmacom.test'],
+      [3, 'ana@medinet.test'],
     );
   });
 
@@ -28,33 +28,33 @@ describe('ClienteEmailDAO', () => {
   });
 
   it('busca un correo dentro de un cliente sin distinguir mayúsculas', async () => {
-    const fila = { id_email: 1, id_cliente: 3, correo: 'ana@farmacom.test' };
+    const fila = { id_email: 1, id_cliente: 3, correo: 'ana@medinet.test' };
     pool.query.mockResolvedValue({ rows: [fila] });
 
     await expect(
-      ClienteEmailDAO.obtenerPorClienteYCorreo(3, 'ANA@farmacom.test'),
+      ClienteEmailDAO.obtenerPorClienteYCorreo(3, 'ANA@medinet.test'),
     ).resolves.toEqual(fila);
     expect(pool.query).toHaveBeenCalledWith(
       expect.stringContaining('LOWER(correo) = LOWER($2)'),
-      [3, 'ANA@farmacom.test'],
+      [3, 'ANA@medinet.test'],
     );
   });
 
   it('devuelve null si el cliente no tiene ese correo', async () => {
     pool.query.mockResolvedValue({ rows: [] });
 
-    await expect(ClienteEmailDAO.obtenerPorClienteYCorreo(3, 'otro@farmacom.test')).resolves.toBeNull();
+    await expect(ClienteEmailDAO.obtenerPorClienteYCorreo(3, 'otro@medinet.test')).resolves.toBeNull();
   });
 
   it('actualiza y elimina un correo por id', async () => {
-    pool.query.mockResolvedValue({ rows: [{ id_email: 1, correo: 'nuevo@farmacom.test' }] });
+    pool.query.mockResolvedValue({ rows: [{ id_email: 1, correo: 'nuevo@medinet.test' }] });
 
     await expect(
-      ClienteEmailDAO.actualizar(1, { correo: 'nuevo@farmacom.test' }),
-    ).resolves.toEqual({ id_email: 1, correo: 'nuevo@farmacom.test' });
+      ClienteEmailDAO.actualizar(1, { correo: 'nuevo@medinet.test' }),
+    ).resolves.toEqual({ id_email: 1, correo: 'nuevo@medinet.test' });
     await expect(ClienteEmailDAO.eliminar(1)).resolves.toEqual({
       id_email: 1,
-      correo: 'nuevo@farmacom.test',
+      correo: 'nuevo@medinet.test',
     });
   });
 });

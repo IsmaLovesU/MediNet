@@ -421,14 +421,14 @@ describe('VentaService', () => {
       VentaDAO.obtenerLotesParaVenta.mockResolvedValue(lotesDisponibles);
       VentaDAO.crearPagoPOS.mockResolvedValue({
         id_pago_pos: 5,
-        external_id: 'farmacom-pos-test',
+        external_id: 'medinet-pos-test',
         terminal_id: 'trm_test_123',
         total: '25.00',
         estado: 'pendiente',
       });
       VentaDAO.actualizarPagoPOS.mockResolvedValue({
         id_pago_pos: 5,
-        external_id: 'farmacom-pos-test',
+        external_id: 'medinet-pos-test',
         terminal_id: 'trm_test_123',
         total: '25.00',
         estado: 'pendiente',
@@ -450,7 +450,7 @@ describe('VentaService', () => {
       });
       const pagoGuardado = VentaDAO.crearPagoPOS.mock.calls[0][0];
       expect(pagoGuardado).toEqual({
-        external_id: expect.stringMatching(/^farmacom-pos-/),
+        external_id: expect.stringMatching(/^medinet-pos-/),
         id_sucursal: 1,
         id_usuario: 7,
         id_sesion_caja: 9,
@@ -487,7 +487,7 @@ describe('VentaService', () => {
       }, {});
       expect(resultado).toEqual({
         id_pago_pos: 5,
-        external_id: 'farmacom-pos-test',
+        external_id: 'medinet-pos-test',
         estado: 'pendiente',
         terminal_id: 'trm_test_123',
         total: '25.00',
@@ -509,14 +509,14 @@ describe('VentaService', () => {
       }]);
       VentaDAO.crearPagoPOS.mockResolvedValue({
         id_pago_pos: 5,
-        external_id: 'farmacom-pos-promo',
+        external_id: 'medinet-pos-promo',
         terminal_id: 'trm_test_123',
         total: '22.00',
         estado: 'pendiente',
       });
       VentaDAO.actualizarPagoPOS.mockResolvedValue({
         id_pago_pos: 5,
-        external_id: 'farmacom-pos-promo',
+        external_id: 'medinet-pos-promo',
         terminal_id: 'trm_test_123',
         total: '22.00',
         estado: 'pendiente',
@@ -575,7 +575,7 @@ describe('VentaService', () => {
       VentaDAO.obtenerLotesParaVenta.mockResolvedValue(lotesDisponibles);
       VentaDAO.crearPagoPOS.mockResolvedValue({
         id_pago_pos: 5,
-        external_id: 'farmacom-pos-test',
+        external_id: 'medinet-pos-test',
         terminal_id: 'trm_test_123',
         total: '25.00',
         estado: 'pendiente',
@@ -585,7 +585,7 @@ describe('VentaService', () => {
       RecurrenteService.crearComandoTerminal.mockRejectedValue(errorRecurrente);
       VentaDAO.actualizarPagoPOS.mockResolvedValue({
         id_pago_pos: 5,
-        external_id: 'farmacom-pos-test',
+        external_id: 'medinet-pos-test',
         terminal_id: 'trm_test_123',
         total: '25.00',
         estado: 'procesando',
@@ -595,14 +595,14 @@ describe('VentaService', () => {
       await expect(
         VentaService.crearPagoPOS(datosVenta, usuarioDependiente),
       ).resolves.toMatchObject({
-        external_id: 'farmacom-pos-test',
+        external_id: 'medinet-pos-test',
         estado: 'procesando',
         estado_pago: 'respuesta_incierta',
         seguimiento_requerido: true,
       });
 
       expect(VentaDAO.actualizarPagoPOS).toHaveBeenCalledWith({
-        external_id: expect.stringMatching(/^farmacom-pos-/),
+        external_id: expect.stringMatching(/^medinet-pos-/),
         estado: 'procesando',
         estado_pago: 'respuesta_incierta',
         estados_permitidos: ['pendiente', 'procesando'],
@@ -624,7 +624,7 @@ describe('VentaService', () => {
       });
       VentaDAO.actualizarPagoPOS.mockResolvedValue({
         id_pago_pos: 5,
-        external_id: 'farmacom-pos-test',
+        external_id: 'medinet-pos-test',
         terminal_id: 'trm_test_123',
         total: '25.00',
         estado: estadoEsperado,
@@ -644,7 +644,7 @@ describe('VentaService', () => {
       VentaDAO.obtenerLotesParaVenta.mockResolvedValue(lotesDisponibles);
       VentaDAO.crearPagoPOS.mockResolvedValue({
         id_pago_pos: 5,
-        external_id: 'farmacom-pos-test',
+        external_id: 'medinet-pos-test',
         terminal_id: 'trm_test_123',
         total: '25.00',
         estado: 'pendiente',
@@ -655,7 +655,7 @@ describe('VentaService', () => {
       });
       VentaDAO.obtenerPagoPOSPorExternalId.mockResolvedValue({
         id_pago_pos: 5,
-        external_id: 'farmacom-pos-test',
+        external_id: 'medinet-pos-test',
         terminal_id: 'trm_test_123',
         total: '25.00',
         estado: 'pagado',
@@ -689,7 +689,7 @@ describe('VentaService', () => {
     it('crea la venta y descuenta stock cuando el pago fue confirmado', async () => {
       VentaDAO.obtenerPagoPOSPorExternalId.mockResolvedValue({
         id_pago_pos: 5,
-        external_id: 'farmacom-pos-test',
+        external_id: 'medinet-pos-test',
         id_sucursal: 1,
         id_usuario: 7,
         id_sesion_caja: 9,
@@ -703,7 +703,7 @@ describe('VentaService', () => {
         idEvento: 'pi_test_123',
         eventType: 'payment_intent.succeeded',
         estado: 'succeeded',
-        externalId: 'farmacom-pos-test',
+        externalId: 'medinet-pos-test',
         referenciaPago: 'pi_test_123',
         amountInCents: 2500,
         currency: 'GTQ',
@@ -745,7 +745,7 @@ describe('VentaService', () => {
         {},
       );
       expect(VentaDAO.actualizarPagoPOS).toHaveBeenCalledWith({
-        external_id: 'farmacom-pos-test',
+        external_id: 'medinet-pos-test',
         estado: 'pagado',
         estado_pago: 'succeeded',
         evento_recurrente_id: 'pi_test_123',
@@ -766,7 +766,7 @@ describe('VentaService', () => {
       RecurrenteService.verificarFirmaWebhook.mockReturnValue(true);
       RecurrenteService.normalizarEventoWebhook.mockReturnValue({
         idEvento: 'evt_test_123',
-        externalId: 'farmacom-pos-test',
+        externalId: 'medinet-pos-test',
         estado,
         eventType,
       });
@@ -778,7 +778,7 @@ describe('VentaService', () => {
         estado: estadoEsperado,
       });
       expect(VentaDAO.actualizarPagoPOS).toHaveBeenCalledWith({
-        external_id: 'farmacom-pos-test',
+        external_id: 'medinet-pos-test',
         estado: estadoEsperado,
         estado_pago: estado,
         evento_recurrente_id: 'evt_test_123',
@@ -787,13 +787,13 @@ describe('VentaService', () => {
       expect(VentaDAO.descontarStock).not.toHaveBeenCalled();
     });
 
-    it('ignora eventos que no contienen un external_id de FarmaCom', async () => {
+    it('ignora eventos que no contienen un external_id de MediNet', async () => {
       RecurrenteService.verificarFirmaWebhook.mockReturnValue(true);
       RecurrenteService.normalizarEventoWebhook.mockReturnValue({ externalId: null });
 
       await expect(VentaService.procesarWebhookRecurrente('{}', {})).resolves.toEqual({
         procesado: false,
-        razon: 'Evento sin external_id de FarmaCom',
+        razon: 'Evento sin external_id de MediNet',
       });
       expect(VentaDAO.ejecutarEnTransaccion).not.toHaveBeenCalled();
       expect(VentaDAO.obtenerPagoPOSPorExternalId).not.toHaveBeenCalled();
@@ -802,7 +802,7 @@ describe('VentaService', () => {
     it('ignora un external_id que no corresponde a un pago registrado', async () => {
       RecurrenteService.verificarFirmaWebhook.mockReturnValue(true);
       RecurrenteService.normalizarEventoWebhook.mockReturnValue({
-        externalId: 'farmacom-pos-inexistente',
+        externalId: 'medinet-pos-inexistente',
         estado: 'succeeded',
       });
       VentaDAO.obtenerPagoPOSPorExternalId.mockResolvedValue(null);
@@ -812,7 +812,7 @@ describe('VentaService', () => {
         razon: 'Pago POS no encontrado',
       });
       expect(VentaDAO.obtenerPagoPOSPorExternalId).toHaveBeenCalledWith(
-        'farmacom-pos-inexistente',
+        'medinet-pos-inexistente',
         {},
         true,
       );
@@ -828,7 +828,7 @@ describe('VentaService', () => {
       RecurrenteService.verificarFirmaWebhook.mockReturnValue(true);
       RecurrenteService.normalizarEventoWebhook.mockReturnValue({
         idEvento: 'evt_test_123',
-        externalId: 'farmacom-pos-test',
+        externalId: 'medinet-pos-test',
         estado: 'succeeded',
         eventType: 'payment_intent.succeeded',
         ...camposEvento,
@@ -844,7 +844,7 @@ describe('VentaService', () => {
         estado: 'rechazado',
       });
       expect(VentaDAO.actualizarPagoPOS).toHaveBeenCalledWith(expect.objectContaining({
-        external_id: 'farmacom-pos-test',
+        external_id: 'medinet-pos-test',
         estado: 'rechazado',
         estado_pago: 'monto_o_moneda_invalida',
       }), {});
@@ -856,7 +856,7 @@ describe('VentaService', () => {
       RecurrenteService.verificarFirmaWebhook.mockReturnValue(true);
       RecurrenteService.normalizarEventoWebhook.mockReturnValue({
         idEvento: 'evt_test_123',
-        externalId: 'farmacom-pos-test',
+        externalId: 'medinet-pos-test',
         estado: 'succeeded',
         eventType: 'payment_intent.succeeded',
         amountInCents: 2500,
@@ -892,7 +892,7 @@ describe('VentaService', () => {
       RecurrenteService.verificarFirmaWebhook.mockReturnValue(true);
       RecurrenteService.normalizarEventoWebhook.mockReturnValue({
         idEvento: 'evt_test_123',
-        externalId: 'farmacom-pos-test',
+        externalId: 'medinet-pos-test',
         estado: 'succeeded',
         eventType: 'payment_intent.succeeded',
         amountInCents: 2500,
@@ -929,7 +929,7 @@ describe('VentaService', () => {
       RecurrenteService.verificarFirmaWebhook.mockReturnValue(true);
       RecurrenteService.normalizarEventoWebhook.mockReturnValue({
         idEvento: 'evt_test_123',
-        externalId: 'farmacom-pos-test',
+        externalId: 'medinet-pos-test',
         estado: 'succeeded',
         eventType: 'payment_intent.succeeded',
         amountInCents: 2500,
@@ -949,7 +949,7 @@ describe('VentaService', () => {
       VentaDAO.crearVenta.mockResolvedValue({ id_venta: 22 });
       VentaDAO.consumirReservaPagoPOS.mockResolvedValueOnce(null);
       VentaDAO.registrarIncidenciaPagoPOS.mockResolvedValue({
-        external_id: 'farmacom-pos-test',
+        external_id: 'medinet-pos-test',
         referencia_pago: 'pi_test_123',
         estado: 'incidencia',
       });
@@ -960,14 +960,14 @@ describe('VentaService', () => {
         procesado: true,
         estado: 'incidencia',
         incidencia: true,
-        external_id: 'farmacom-pos-test',
+        external_id: 'medinet-pos-test',
         referencia_pago: 'pi_test_123',
       });
       expect(VentaDAO.crearPuntoRestauracionVentaPOS).toHaveBeenCalledWith({});
       expect(VentaDAO.restaurarPuntoVentaPOS).toHaveBeenCalledWith({});
       expect(VentaDAO.registrarIncidenciaPagoPOS).toHaveBeenCalledWith(
         expect.objectContaining({
-          external_id: 'farmacom-pos-test',
+          external_id: 'medinet-pos-test',
           codigo_incidencia: 'venta_incompleta',
           detalle_incidencia: 'No se pudo consumir la reserva del lote 2',
         }),
@@ -980,7 +980,7 @@ describe('VentaService', () => {
     it('no vuelve a crear una venta para un webhook duplicado', async () => {
       RecurrenteService.verificarFirmaWebhook.mockReturnValue(true);
       RecurrenteService.normalizarEventoWebhook.mockReturnValue({
-        externalId: 'farmacom-pos-test',
+        externalId: 'medinet-pos-test',
         eventType: 'payment_intent.succeeded',
         estado: 'succeeded',
       });

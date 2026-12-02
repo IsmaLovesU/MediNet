@@ -50,7 +50,7 @@ export default function LotesProducto() {
   const cargandoCatalogos = cargandoProductos || cargandoProveedores || cargandoSucursales;
 
   useEffect(() => {
-    document.title = `${producto?.nombre_comercial ? `Lotes de ${producto.nombre_comercial}` : 'Lotes'} · FarmaCom`;
+    document.title = `${producto?.nombre_comercial ? `Lotes de ${producto.nombre_comercial}` : 'Lotes'} · MediNet`;
   }, [producto?.nombre_comercial]);
 
   const actualizarFiltro = (nombre, valor) => {
