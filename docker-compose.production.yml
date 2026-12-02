@@ -3,7 +3,7 @@ name: medinet
 services:
   db:
     image: postgres:16-alpine
-    container_name: farmacias_db
+    container_name: medinet_db
     restart: unless-stopped
     env_file: .env
     environment:
@@ -37,7 +37,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: farmacias_backend
+    container_name: medinet_backend
     restart: unless-stopped
     depends_on:
       db:
@@ -67,7 +67,7 @@ services:
       args:
         VITE_API_URL: ${VITE_API_URL:-/api}
         VITE_LECTOR_TUNEL_PRIVADO: ${VITE_LECTOR_TUNEL_PRIVADO:-false}
-    container_name: farmacias_frontend
+    container_name: medinet_frontend
     restart: unless-stopped
     depends_on:
       backend:

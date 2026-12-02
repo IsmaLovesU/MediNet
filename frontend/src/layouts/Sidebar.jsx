@@ -87,7 +87,7 @@ export default function Sidebar({ abierta, superpuesta = false, onCerrar, onNave
       if (event.target.closest('a') && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) onNavegar();
     }}>
     <div className="shell-sidebar-heading">
-      <div className="shell-wordmark" translate="no"><div><strong>MediNet</strong><span>Farmacia San Gabriel</span></div></div>
+      <div className="shell-wordmark" translate="no"><div><strong>MediNet</strong></div></div>
       <button type="button" className="shell-icon-button shell-close-sidebar" onClick={onCerrar} aria-label="Cerrar menú lateral" aria-controls="sidebar-principal" aria-expanded="true"><NavigationIcon name="collapse" /></button>
     </div>
     <nav className="shell-navigation" aria-label="Módulos de MediNet">

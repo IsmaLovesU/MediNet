@@ -28,7 +28,6 @@
 .shell-sidebar-heading { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 96px; padding: 8px 0 12px 4px; }
 .shell-wordmark { display: flex; gap: 10px; align-items: center; min-width: 0; color: var(--shell-accent); }
 .shell-wordmark strong { display: block; font-family: var(--font-headline); font-size: 22px; line-height: 30px; font-weight: 700; letter-spacing: -.025em; }
-.shell-wordmark span { display: block; font-size: 11px; line-height: 18px; color: var(--shell-muted); white-space: nowrap; }
 .shell-icon-button { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; border-radius: 5px; color: var(--shell-muted); }
 .shell-icon-button:hover { color: var(--shell-ink); background: var(--shell-active); }
 .shell-close-sidebar { align-self: flex-start; margin-top: 19px; }

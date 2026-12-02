@@ -113,10 +113,11 @@ describe('Navegación por tareas de MediNet', () => {
     expect(screen.getByRole('button', { name: 'Inventario' })).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByRole('link', { name: 'Proveedores' })).toHaveAttribute('aria-current', 'page');
   });
-  it('identifica la farmacia y conserva la ruta de existencias y los catálogos', async () => {
+  it('muestra la marca MediNet y conserva la ruta de existencias y los catálogos', async () => {
     const user = userEvent.setup();
     renderizar();
-    expect(screen.getByText('Farmacia San Gabriel')).toBeInTheDocument();
+    expect(screen.getByText('MediNet')).toBeInTheDocument();
+    expect(screen.queryByText(/San Gabriel/)).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Existencias' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('link', { name: 'Casas farmacéuticas' })).toHaveAttribute('href', '/inventario/casas');
     const grupo = screen.getByRole('button', { name: 'Inventario' });

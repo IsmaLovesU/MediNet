@@ -437,7 +437,7 @@
 .pos-receipt-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 22px 24px; }
 .pos-receipt-brand { text-align: center; }
 .pos-receipt-brand strong { display: block; color: var(--receipt-accent); font-family: var(--font-headline, inherit); font-size: 18px; }
-.pos-receipt-brand span, .pos-receipt-brand p { display: block; margin-top: 2px; color: var(--receipt-muted); font-size: 12px; }
+.pos-receipt-brand p { display: block; margin-top: 2px; color: var(--receipt-muted); font-size: 12px; }
 .pos-receipt-reference { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; border-block: 1px dashed #cbd6d0; padding: 11px 0; font-size: 12px; }
 .pos-receipt-reference time { color: var(--receipt-muted); text-align: right; }
 .pos-receipt-meta { display: grid; gap: 7px; margin-top: 14px; }

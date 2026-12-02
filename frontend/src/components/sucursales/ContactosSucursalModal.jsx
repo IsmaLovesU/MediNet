@@ -227,7 +227,7 @@ export default function ContactosSucursalModal({ isOpen, sucursal, onClose }) {
                 />
               ))}
             </ul>
-            <AgregarInput placeholder="Ej: sucursal@farma.com" type="email" onAgregar={agregarCorreo} />
+            <AgregarInput placeholder="Ej: sucursal@medinet.com" type="email" onAgregar={agregarCorreo} />
           </section>
         </div>
 

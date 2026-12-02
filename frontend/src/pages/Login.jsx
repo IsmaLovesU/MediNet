@@ -70,7 +70,6 @@ export default function Login() {
         <section className={styles.brandPanel} aria-labelledby="login-brand-title">
           <FondoParticulas colorFondo="#005147" colorPunto="#ffffff" />
           <div>
-            <p className={styles.eyebrow}>Farmacia San Gabriel</p>
             <h1 id="login-brand-title" translate="no">MediNet</h1>
           </div>
 
