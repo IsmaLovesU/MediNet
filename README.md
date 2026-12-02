@@ -174,11 +174,11 @@ preparación:
 
 | Contenedor          | Servicio                         | Puerto expuesto |
 |---------------------|----------------------------------|-----------------|
-| `farmacias_db`      | PostgreSQL                       | `5432`          |
+| `medinet_db`        | PostgreSQL                       | `5432`          |
 | `migrate`           | Migraciones de PostgreSQL        | No aplica       |
 | `seed`              | Datos demo sólo en desarrollo | No aplica       |
-| `farmacias_backend` | Node.js                          | `3000`          |
-| `farmacias_frontend`| React/Vite                       | `5173`          |
+| `medinet_backend`   | Node.js                          | `3000`          |
+| `medinet_frontend`  | React/Vite                       | `5173`          |
 
 En una base nueva, PostgreSQL crea la estructura desde
 `backend/src/database/schema.sql`. En instalaciones existentes, el servicio
